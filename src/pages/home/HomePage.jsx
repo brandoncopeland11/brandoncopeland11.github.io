@@ -1,7 +1,6 @@
 import { SiteFooter } from "../../components/layout/SiteFooter.jsx";
 import { SiteHeader } from "../../components/layout/SiteHeader.jsx";
 import { ThemeSwitcher } from "../../components/layout/ThemeToggle.jsx";
-import { KitSwitcher } from "../../components/layout/KitSwitcher.jsx";
 import { Story } from "../../components/story/Story.jsx";
 import { useInitialHashScroll } from "../../hooks/useInitialHashScroll.js";
 import { useScrollReveal } from "../../hooks/useScrollReveal.js";
@@ -20,7 +19,6 @@ export function HomePage() {
       </a>
       <SiteHeader isHome />
       <ThemeSwitcher />
-      <KitSwitcher />
       <main id="main">
         <div className="hero-work-cluster">
           <Hero />

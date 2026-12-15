@@ -1,5 +1,4 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { useKit } from "../../app/kit.js";
 import { useMediaQuery } from "../../hooks/useMediaQuery.js";
 import { SiteLogo } from "./SiteLogo.jsx";
 import { ThemeToggle } from "./ThemeToggle.jsx";
@@ -29,7 +28,6 @@ const resolveSectionFromScroll = () => {
 export function SiteHeader({ isHome = false }) {
   const hrefPrefix = isHome ? "" : "/";
   const isDesktop = useMediaQuery("(min-width: 768px)");
-  const kit = useKit();
   const [isOpen, setIsOpen] = useState(false);
   const [activeId, setActiveId] = useState(isHome ? "" : "work");
   const [indicator, setIndicator] = useState(null);
@@ -128,7 +126,7 @@ export function SiteHeader({ isHome = false }) {
       window.removeEventListener("resize", measure);
       document.fonts?.removeEventListener("loadingdone", measure);
     };
-  }, [activeId, isDesktop, kit]);
+  }, [activeId, isDesktop]);
 
   useEffect(() => () => window.clearTimeout(lockTimerRef.current), []);
 

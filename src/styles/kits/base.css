@@ -1,7 +1,7 @@
 /*
- * Shared rules for every UI kit except "original". Kit files only set the
- * --kit-* and --color-* tokens consumed here, plus a few signature details.
- * Prototype device mockups are intentionally untouched: they mirror the Flipp app.
+ * Rules driven by the --kit-* and --color-* tokens set in apple.css, applied via
+ * html[data-kit] on every page. Prototype device mockups are intentionally
+ * untouched: they mirror the Flipp app.
  */
 html[data-kit]:not([data-kit="original"]) {
   animation: none;
