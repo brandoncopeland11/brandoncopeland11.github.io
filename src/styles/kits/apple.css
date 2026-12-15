@@ -123,162 +123,42 @@ html[data-kit="apple"][data-theme="dark"] {
   --kit-nav-active-fg: #ffffff;
 }
 
-/* Hero and story glow cycle through Apple's blue family instead of the rainbow palette. */
-@property --kit-glow-c1 {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: #0071e3;
-}
-
-@property --kit-glow-c2 {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: #64d2ff;
-}
-
-@property --kit-glow-c3 {
-  syntax: "<color>";
-  inherits: true;
-  initial-value: #5e5ce6;
-}
-
-@keyframes apple-glow-cycle {
-  0%,
-  15% {
-    --kit-glow-c1: #0071e3;
-    --kit-glow-c2: #64d2ff;
-    --kit-glow-c3: #5e5ce6;
-  }
-  33%,
-  48% {
-    --kit-glow-c1: #2997ff;
-    --kit-glow-c2: #5e5ce6;
-    --kit-glow-c3: #5ac8fa;
-  }
-  66%,
-  81% {
-    --kit-glow-c1: #5e5ce6;
-    --kit-glow-c2: #0071e3;
-    --kit-glow-c3: #64d2ff;
-  }
-  100% {
-    --kit-glow-c1: #0071e3;
-    --kit-glow-c2: #64d2ff;
-    --kit-glow-c3: #5e5ce6;
-  }
-}
-
-html[data-kit="apple"] .hero-glow,
-html[data-kit="apple"] .story__bg {
-  animation: apple-glow-cycle 30s ease-in-out infinite;
-}
-
-html[data-kit="apple"] :is(.hero-glow__blob--one, .story__glow--one) {
-  background: radial-gradient(circle, var(--kit-glow-c1) 0%, transparent 65%);
-}
-
-html[data-kit="apple"] :is(.hero-glow__blob--two, .story__glow--two) {
-  background: radial-gradient(circle, var(--kit-glow-c2) 0%, transparent 65%);
-}
-
-html[data-kit="apple"] :is(.hero-glow__blob--three, .story__glow--three) {
-  background: radial-gradient(circle, var(--kit-glow-c3) 0%, transparent 65%);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html[data-kit="apple"] .hero-glow,
-  html[data-kit="apple"] .story__bg {
-    animation: none;
-  }
-}
-
-/* Background previews, chosen with html[data-hero-bg]. */
-html[data-kit] {
+/* Hero and story: blue graph paper with blue and indigo tints in opposite corners. */
+html[data-kit="apple"] {
   --bg-tint: 22%;
 }
 
-html[data-kit][data-theme="dark"] {
+html[data-kit="apple"][data-theme="dark"] {
   --bg-tint: 24%;
 }
 
-html[data-hero-bg] {
-  --bg-line: color-mix(in srgb, var(--color-text) 7%, transparent);
-  --bg-blue-line: color-mix(in srgb, var(--kit-accent) calc(var(--bg-tint) * 0.6), transparent);
-  --bg-blue-strong: color-mix(in srgb, var(--kit-accent) var(--bg-tint), transparent);
-  --bg-wash: color-mix(in srgb, var(--kit-accent) calc(var(--bg-tint) * 0.7), transparent);
-  --grid-line: var(--bg-line);
-  --grid:
+html[data-kit="apple"] :is(.hero-glow, .story__bg) {
+  --grid-line: color-mix(in srgb, var(--kit-accent) calc(var(--bg-tint) * 0.6), transparent);
+  background:
     linear-gradient(to right, var(--grid-line) 1px, transparent 1px) 0 0 / 40px 40px,
-    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px) 0 0 / 40px 40px;
-  --bg-fade: radial-gradient(ellipse 90% 80% at 50% 20%, #000 25%, transparent 80%);
-}
-
-html[data-hero-bg]:not([data-hero-bg="graph"]) {
-  --grid-line: var(--bg-blue-line);
-}
-
-html[data-hero-bg] :is(.hero-glow__blob, .story__glow) {
-  display: none;
-}
-
-html[data-hero-bg] :is(.hero-glow, .story__bg) {
-  animation: none;
-}
-
-html[data-hero-bg] :is(.hero-glow__grain, .story__grain) {
-  display: none;
-}
-
-html[data-hero-bg] :is(.hero-glow, .story__bg) {
-  -webkit-mask-image: var(--bg-fade);
-  mask-image: var(--bg-fade);
-}
-
-/* Graph paper: gray grid. Blue grid: same grid in the accent blue. */
-html:is([data-hero-bg="graph"], [data-hero-bg="graph-blue"]) :is(.hero-glow, .story__bg) {
-  background: var(--grid);
-}
-
-/* Blue grid with a soft blue wash from the top. */
-html[data-hero-bg="graph-spotlight"] :is(.hero-glow, .story__bg) {
-  background:
-    var(--grid),
-    radial-gradient(ellipse 70% 55% at 50% 0%, var(--bg-wash), transparent 75%);
-}
-
-/* Blueprint: blue minor lines plus stronger major lines every five squares. */
-html[data-hero-bg="graph-blueprint"] :is(.hero-glow, .story__bg) {
-  background:
-    linear-gradient(to right, var(--bg-blue-strong) 1px, transparent 1px) 0 0 / 200px 200px,
-    linear-gradient(to bottom, var(--bg-blue-strong) 1px, transparent 1px) 0 0 / 200px 200px,
-    var(--grid);
-}
-
-/* Blue grid with blue and indigo tints in opposite corners. */
-html[data-hero-bg="graph-corners"] :is(.hero-glow, .story__bg) {
-  background:
-    var(--grid),
-    radial-gradient(ellipse 55% 60% at 0% 0%, var(--bg-wash), transparent 70%),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px) 0 0 / 40px 40px,
+    radial-gradient(
+      ellipse 55% 60% at 0% 0%,
+      color-mix(in srgb, var(--kit-accent) calc(var(--bg-tint) * 0.7), transparent),
+      transparent 70%
+    ),
     radial-gradient(
       ellipse 50% 55% at 100% 100%,
       color-mix(in srgb, #5e5ce6 calc(var(--bg-tint) * 0.7), transparent),
       transparent 70%
     );
+  animation: none;
   -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent);
   mask-image: linear-gradient(to bottom, #000 55%, transparent);
 }
 
-/* Blue grid with a few squares filled in. */
-html[data-hero-bg="graph-cells"] :is(.hero-glow, .story__bg) {
-  --cell: linear-gradient(var(--bg-wash), var(--bg-wash));
-  background:
-    var(--cell) 81px 81px / 39px 39px no-repeat,
-    var(--cell) 121px 81px / 39px 39px no-repeat,
-    var(--cell) 121px 121px / 39px 39px no-repeat,
-    var(--cell) 641px 41px / 39px 39px no-repeat,
-    var(--cell) 681px 81px / 39px 39px no-repeat,
-    var(--cell) 841px 161px / 39px 39px no-repeat,
-    var(--grid);
+html[data-kit="apple"] .story__bg {
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+html[data-kit="apple"] :is(.hero-glow__blob, .hero-glow__grain, .story__glow, .story__grain) {
+  display: none;
 }
 
 /* Desktop nav as a segmented control. */

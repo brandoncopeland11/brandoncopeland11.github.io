@@ -358,24 +358,6 @@ html[data-kit]:not([data-kit="original"]) {
     display: var(--kit-story-glow, none);
   }
 
-  & .story__glow {
-    opacity: 0.42;
-    mix-blend-mode: normal;
-  }
-
-  & .story__glow--three {
-    opacity: 0.32;
-  }
-
-  &[data-theme="dark"] .story__glow {
-    opacity: 0.55;
-    mix-blend-mode: screen;
-  }
-
-  &[data-theme="dark"] .story__glow--three {
-    opacity: 0.4;
-  }
-
   & .story__segment-fill {
     background: var(--kit-accent);
   }
