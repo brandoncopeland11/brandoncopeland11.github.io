@@ -3,12 +3,12 @@ import { Menu } from "@base-ui/react/menu";
 
 const BACKGROUNDS = [
   { id: "glow", label: "Blue glow", note: "Current, animated" },
-  { id: "beams", label: "Light beams", note: "Soft diagonal shafts of blue" },
-  { id: "graph", label: "Graph paper", note: "Fine grid lines, no color" },
-  { id: "rings", label: "Rings", note: "Hairline ripples from the top" },
-  { id: "dawn", label: "Dawn", note: "Warm orange to lavender tint" },
-  { id: "paper", label: "Paper", note: "Warm wash with grain" },
-  { id: "aurora", label: "Aurora", note: "One slow band of blues" },
+  { id: "graph", label: "Graph paper", note: "Gray grid, no color" },
+  { id: "graph-blue", label: "Blue grid", note: "Grid lines in light blue" },
+  { id: "graph-spotlight", label: "Grid + spotlight", note: "Blue grid, blue wash from the top" },
+  { id: "graph-blueprint", label: "Blueprint", note: "Fine and bold blue lines" },
+  { id: "graph-corners", label: "Grid + corners", note: "Blue and indigo corner tints" },
+  { id: "graph-cells", label: "Grid + squares", note: "A few squares filled in blue" },
 ];
 
 const STORAGE_KEY = "heroBg";
