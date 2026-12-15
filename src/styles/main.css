@@ -1211,8 +1211,7 @@ a.work-card:is(:focus-visible, :active) {
   z-index: 1;
   display: inline-flex;
   align-items: center;
-  gap: 0.25rem;
-  padding: 0.4375rem 0.75rem 0.4375rem 0.5625rem;
+  padding: 0.4375rem 0.75rem;
   border-radius: var(--radius-badge);
   background: var(--badge-bg);
   color: var(--badge-fg);
@@ -1221,12 +1220,6 @@ a.work-card:is(:focus-visible, :active) {
   font-weight: 600;
   letter-spacing: 0.01em;
   line-height: 1;
-}
-
-.work-card__badge .material-symbols-rounded {
-  font-size: 0.9375rem;
-  line-height: 1;
-  font-variation-settings: "FILL" 1, "wght" 600, "GRAD" 0, "opsz" 20;
 }
 
 .work-card__image {

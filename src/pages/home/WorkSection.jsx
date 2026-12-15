@@ -59,12 +59,7 @@ function WorkCard({ project }) {
       <div className="work-card__media">
         <WorkCardMedia project={project} />
         {project.featured && (
-          <span className="work-card__badge">
-            <span className="material-symbols-rounded" aria-hidden="true">
-              star
-            </span>
-            Featured
-          </span>
+          <span className="work-card__badge">Featured</span>
         )}
       </div>
       <div className="work-card__body">
