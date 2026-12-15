@@ -201,59 +201,103 @@ html[data-kit][data-theme="dark"] {
   --bg-tint: 24%;
 }
 
-html[data-kit][data-hero-bg="soft"] :is(.hero-glow__blob, .story__glow, .story__glow--three) {
-  opacity: 0.22;
-  filter: blur(100px);
+html[data-hero-bg] {
+  --bg-line: color-mix(in srgb, var(--color-text) 7%, transparent);
+  --bg-fade: radial-gradient(ellipse 90% 80% at 50% 20%, #000 25%, transparent 80%);
 }
 
-html[data-kit][data-theme="dark"][data-hero-bg="soft"] :is(.hero-glow__blob, .story__glow, .story__glow--three) {
-  opacity: 0.28;
-}
-
-html[data-hero-bg]:not([data-hero-bg="soft"]) :is(.hero-glow__blob, .story__glow) {
+html[data-hero-bg] :is(.hero-glow__blob, .story__glow) {
   display: none;
 }
 
-html[data-hero-bg]:not([data-hero-bg="soft"]) :is(.hero-glow, .story__bg) {
+html[data-hero-bg] :is(.hero-glow, .story__bg) {
   animation: none;
 }
 
-html[data-hero-bg="spotlight"] :is(.hero-glow, .story__bg) {
-  background: radial-gradient(
-    ellipse 70% 55% at 50% 0%,
-    color-mix(in srgb, var(--kit-accent) var(--bg-tint), transparent),
-    transparent 75%
+html[data-hero-bg]:not([data-hero-bg="paper"]) :is(.hero-glow__grain, .story__grain) {
+  display: none;
+}
+
+/* Beams: soft diagonal light shafts from the top left. */
+html[data-hero-bg="beams"] :is(.hero-glow, .story__bg) {
+  background: repeating-linear-gradient(
+    115deg,
+    transparent 0 120px,
+    color-mix(in srgb, var(--kit-accent) var(--bg-tint), transparent) 120px 180px
+  );
+  filter: blur(24px);
+  -webkit-mask-image: linear-gradient(160deg, #000 0%, transparent 65%);
+  mask-image: linear-gradient(160deg, #000 0%, transparent 65%);
+}
+
+/* Graph: fine square grid fading out from the center. */
+html[data-hero-bg="graph"] :is(.hero-glow, .story__bg) {
+  background:
+    linear-gradient(to right, var(--bg-line) 1px, transparent 1px) 0 0 / 40px 40px,
+    linear-gradient(to bottom, var(--bg-line) 1px, transparent 1px) 0 0 / 40px 40px;
+  -webkit-mask-image: var(--bg-fade);
+  mask-image: var(--bg-fade);
+}
+
+/* Rings: concentric hairlines rippling from the top center. */
+html[data-hero-bg="rings"] :is(.hero-glow, .story__bg) {
+  background: repeating-radial-gradient(
+    circle at 50% 0%,
+    transparent 0 55px,
+    var(--bg-line) 55px 56px
+  );
+  -webkit-mask-image: var(--bg-fade);
+  mask-image: var(--bg-fade);
+}
+
+/* Dawn: warm orange to lavender tint fading down, no blue. */
+html[data-hero-bg="dawn"] :is(.hero-glow, .story__bg) {
+  background: linear-gradient(
+    to bottom,
+    color-mix(in srgb, #ff9f0a calc(var(--bg-tint) * 0.55), transparent) 0%,
+    color-mix(in srgb, #bf5af2 calc(var(--bg-tint) * 0.4), transparent) 40%,
+    transparent 80%
   );
 }
 
-html[data-hero-bg="mesh"] :is(.hero-glow, .story__bg) {
-  background:
-    radial-gradient(
-      ellipse 60% 60% at 0% 0%,
-      color-mix(in srgb, var(--kit-accent) var(--bg-tint), transparent),
-      transparent 70%
-    ),
-    radial-gradient(
-      ellipse 55% 55% at 100% 100%,
-      color-mix(in srgb, #5e5ce6 var(--bg-tint), transparent),
-      transparent 70%
-    );
+/* Paper: no color, just a light warm wash and visible grain. */
+html[data-hero-bg="paper"] :is(.hero-glow, .story__bg) {
+  background: linear-gradient(
+    to bottom,
+    color-mix(in srgb, #c8a27a calc(var(--bg-tint) * 0.4), transparent),
+    transparent 85%
+  );
 }
 
-html[data-hero-bg="grid"] :is(.hero-glow, .story__bg) {
-  background:
-    radial-gradient(circle, color-mix(in srgb, var(--color-text) 14%, transparent) 1px, transparent 1.5px) 0 0 / 22px 22px,
-    radial-gradient(
-      ellipse 70% 55% at 50% 0%,
-      color-mix(in srgb, var(--kit-accent) calc(var(--bg-tint) * 0.6), transparent),
-      transparent 75%
-    );
-  -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 30%, #000 30%, transparent 80%);
-  mask-image: radial-gradient(ellipse 85% 75% at 50% 30%, #000 30%, transparent 80%);
+html[data-hero-bg="paper"] :is(.hero-glow__grain, .story__grain) {
+  opacity: 0.14;
 }
 
-html[data-hero-bg="grid"] :is(.hero-glow__grain, .story__grain) {
-  display: none;
+/* Aurora: one thin blurred band of blues drifting slowly across the top. */
+@keyframes aurora-drift {
+  to {
+    background-position: 200% 22%;
+  }
+}
+
+html[data-hero-bg="aurora"] :is(.hero-glow, .story__bg) {
+  background: linear-gradient(
+      90deg,
+      transparent,
+      color-mix(in srgb, var(--kit-accent) calc(var(--bg-tint) * 1.4), transparent),
+      color-mix(in srgb, #5e5ce6 calc(var(--bg-tint) * 1.2), transparent),
+      color-mix(in srgb, #64d2ff calc(var(--bg-tint) * 1.4), transparent),
+      transparent
+    )
+    0% 22% / 200% 7rem repeat-x;
+  filter: blur(48px);
+  animation: aurora-drift 40s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-hero-bg="aurora"] :is(.hero-glow, .story__bg) {
+    animation: none;
+  }
 }
 
 /* Desktop nav as a segmented control. */
