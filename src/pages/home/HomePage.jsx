@@ -1,6 +1,6 @@
+import { HeroLayoutPicker } from "../../components/layout/HeroLayoutPicker.jsx";
 import { SiteFooter } from "../../components/layout/SiteFooter.jsx";
 import { SiteHeader } from "../../components/layout/SiteHeader.jsx";
-import { ThemeSwitcher } from "../../components/layout/ThemeToggle.jsx";
 import { Story } from "../../components/story/Story.jsx";
 import { useInitialHashScroll } from "../../hooks/useInitialHashScroll.js";
 import { useScrollReveal } from "../../hooks/useScrollReveal.js";
@@ -18,7 +18,7 @@ export function HomePage() {
         Skip to content
       </a>
       <SiteHeader isHome />
-      <ThemeSwitcher />
+      <HeroLayoutPicker />
       <main id="main">
         <div className="hero-work-cluster">
           <Hero />

@@ -63,9 +63,10 @@ html[data-kit="apple"] {
   --kit-card-hover-transform: scale(1.01);
   --kit-shadow-card: 2px 4px 12px rgb(0 0 0 / 0.08);
   --kit-shadow-card-hover: 2px 4px 16px rgb(0 0 0 / 0.16);
-  --kit-badge-bg: #ffffff;
-  --kit-badge-fg: #b64400;
+  --kit-badge-bg: #c93400;
+  --kit-badge-fg: #ffffff;
   --kit-badge-weight: 600;
+  --kit-badge-shadow: 0 4px 12px rgb(201 52 0 / 0.35), 0 1px 2px rgb(0 0 0 / 0.12);
   --kit-chip-bg: #ffffff;
   --kit-chip-border: transparent;
   --kit-nav-track-bg: rgb(118 118 128 / 0.12);
@@ -114,8 +115,9 @@ html[data-kit="apple"][data-theme="dark"] {
   --kit-card-hover-transform: none;
   --kit-shadow-card: none;
   --kit-shadow-card-hover: none;
-  --kit-badge-bg: #1c1c1e;
-  --kit-badge-fg: #ff9f0a;
+  --kit-badge-bg: #ff9f0a;
+  --kit-badge-fg: #1d1d1f;
+  --kit-badge-shadow: 0 4px 14px rgb(255 159 10 / 0.35);
   --kit-chip-bg: #1c1c1e;
   --kit-nav-track-bg: rgb(118 118 128 / 0.24);
   --kit-nav-indicator-bg: #636366;

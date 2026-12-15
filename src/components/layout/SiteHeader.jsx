@@ -183,11 +183,9 @@ export function SiteHeader({ isHome = false }) {
               ))}
             </ul>
           </div>
-          <div className="site-nav__menu-footer">
-            <ThemeToggle variant="menu" />
-          </div>
         </div>
         <div className="site-nav__actions">
+          <ThemeToggle />
           <button
             className="nav-toggle"
             type="button"

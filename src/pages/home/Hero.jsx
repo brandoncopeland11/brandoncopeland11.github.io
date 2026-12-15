@@ -1,6 +1,8 @@
 import { useEffect, useRef } from "react";
 import { prefersReducedMotion } from "../../hooks/useMediaQuery.js";
 import { StoryLink } from "../../components/story/Story.jsx";
+import { useHeroLayout } from "../../components/layout/HeroLayoutPicker.jsx";
+import { profile } from "../../data/profile.js";
 
 const HERO_INTRO_REVEAL_DELAY_MS = 140;
 const HERO_INTRO_FALLBACK_MS = 1100;
@@ -83,6 +85,10 @@ export function Hero() {
   const overlapCopyRef = useRef(null);
   const waveRef = useRef(null);
 
+  const layout = useHeroLayout();
+  const isNameFirst = layout === "name";
+  const hasEyebrow = layout === "left" || layout === "split";
+
   useHeroIntro(overlapCopyRef, waveRef);
 
   const handlePointerMove = (event) => {
@@ -122,19 +128,40 @@ export function Hero() {
             </span>{" "}
             I'm Brandon, a product designer with 12 years of experience.
           </p>
+          {hasEyebrow && (
+            <p className="hero-eyebrow">
+              {profile.navTitle}
+              <span className="hero-eyebrow__dot" aria-hidden="true" />
+              {profile.status}
+            </p>
+          )}
           <h2 id="hero-heading" className="hero-one-liner">
             <span className="hero-copy hero-copy--classic">
               Crafting polished, intuitive interfaces with care and precision.
             </span>
             <span ref={overlapCopyRef} className="hero-copy hero-copy--overlap">
-              <span className="hero-line">
-                <span ref={waveRef} className="hero-emoji hero-emoji--wave" role="img" aria-label="waving hand">
-                  👋
-                </span>{" "}
-                I'm Brandon, a product designer{" "}
-              </span>
-              <span className="hero-line">driving business impact through </span>
-              <span className="hero-line">design craft and execution.</span>
+              {isNameFirst ? (
+                <>
+                  <span className="hero-name">
+                    <span>Brandon</span> <span>Copeland</span>
+                  </span>{" "}
+                  <span className="hero-name-line">
+                    is a lead product designer at Flipp driving business impact through design craft and
+                    execution, open to remote roles in Ontario.
+                  </span>
+                </>
+              ) : (
+                <>
+                  <span className="hero-line">
+                    <span ref={waveRef} className="hero-emoji hero-emoji--wave" role="img" aria-label="waving hand">
+                      👋
+                    </span>{" "}
+                    I'm Brandon, a product designer{" "}
+                  </span>
+                  <span className="hero-line">driving business impact through </span>
+                  <span className="hero-line">design craft and execution.</span>
+                </>
+              )}
             </span>
           </h2>
           <p className="hero-lede">
@@ -162,6 +189,11 @@ export function Hero() {
             </StoryLink>
             <a className="hero-actions__secondary" href="#contact">
               Get in touch
+              {isNameFirst && (
+                <span className="material-symbols-outlined hero-actions__arrow" aria-hidden="true">
+                  arrow_downward
+                </span>
+              )}
             </a>
           </div>
         </div>

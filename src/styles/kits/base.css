@@ -165,15 +165,17 @@ html[data-kit]:not([data-kit="original"]) {
     border-radius: var(--kit-radius-avatar);
   }
 
-  & .theme-toggle {
-    border-radius: var(--kit-radius-control);
-    box-shadow: none;
-    background: var(--color-surface);
-  }
+  @media (min-width: 768px) {
+    & .theme-button {
+      width: 2.25rem;
+      height: 2.25rem;
+      background: var(--kit-nav-track-bg);
+    }
 
-  & .theme-toggle::before {
-    border-radius: max(0px, calc(var(--kit-radius-control) - 0.1875rem));
-    box-shadow: none;
+    & .theme-button:hover {
+      background: color-mix(in srgb, var(--kit-nav-track-bg), var(--color-text) 10%);
+      opacity: 1;
+    }
   }
 
   /* Work cards */
@@ -202,6 +204,16 @@ html[data-kit]:not([data-kit="original"]) {
     background: var(--kit-badge-bg);
     color: var(--kit-badge-fg);
     font-weight: var(--kit-badge-weight, 500);
+    box-shadow: var(--kit-badge-shadow, none);
+    gap: 0.25rem;
+    padding: 0.4375rem 0.75rem 0.4375rem 0.5625rem;
+    font-size: 0.8125rem;
+
+    & .material-symbols-rounded {
+      font-size: 0.9375rem;
+      line-height: 1;
+      font-variation-settings: "FILL" 1, "wght" 600, "GRAD" 0, "opsz" 20;
+    }
   }
 
   & .work-card__title {

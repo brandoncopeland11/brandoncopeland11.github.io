@@ -63,7 +63,14 @@ function WorkCard({ project }) {
     <CardTag className={`work-card${isClickable ? "" : " work-card--disabled"}`} {...linkProps}>
       <div className="work-card__media">
         <WorkCardMedia project={project} />
-        {project.featured && <span className="work-card__badge">Featured</span>}
+        {project.featured && (
+          <span className="work-card__badge">
+            <span className="material-symbols-rounded" aria-hidden="true">
+              star
+            </span>
+            Featured
+          </span>
+        )}
       </div>
       <div className="work-card__body">
         {project.logo && (
