@@ -9,7 +9,7 @@
   left: max(1.25rem, env(safe-area-inset-left));
   bottom: max(1.25rem, env(safe-area-inset-bottom));
   z-index: 60;
-  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-family: "Switzer", system-ui, -apple-system, sans-serif;
 }
 
 html[data-theme="dark"] .kit-switcher,
@@ -29,7 +29,7 @@ html[data-theme="dark"] .kit-switcher__positioner {
   --ks-hover: #f4f4f5;
   z-index: 70;
   outline: none;
-  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-family: "Switzer", system-ui, -apple-system, sans-serif;
 }
 
 .kit-switcher__trigger {

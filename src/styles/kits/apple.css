@@ -123,6 +123,75 @@ html[data-kit="apple"][data-theme="dark"] {
   --kit-nav-active-fg: #ffffff;
 }
 
+/* Hero and story glow cycle through Apple's blue family instead of the rainbow palette. */
+@property --kit-glow-c1 {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #0071e3;
+}
+
+@property --kit-glow-c2 {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #64d2ff;
+}
+
+@property --kit-glow-c3 {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #5e5ce6;
+}
+
+@keyframes apple-glow-cycle {
+  0%,
+  15% {
+    --kit-glow-c1: #0071e3;
+    --kit-glow-c2: #64d2ff;
+    --kit-glow-c3: #5e5ce6;
+  }
+  33%,
+  48% {
+    --kit-glow-c1: #2997ff;
+    --kit-glow-c2: #5e5ce6;
+    --kit-glow-c3: #5ac8fa;
+  }
+  66%,
+  81% {
+    --kit-glow-c1: #5e5ce6;
+    --kit-glow-c2: #0071e3;
+    --kit-glow-c3: #64d2ff;
+  }
+  100% {
+    --kit-glow-c1: #0071e3;
+    --kit-glow-c2: #64d2ff;
+    --kit-glow-c3: #5e5ce6;
+  }
+}
+
+html[data-kit="apple"] .hero-glow,
+html[data-kit="apple"] .story__bg {
+  animation: apple-glow-cycle 30s ease-in-out infinite;
+}
+
+html[data-kit="apple"] :is(.hero-glow__blob--one, .story__glow--one) {
+  background: radial-gradient(circle, var(--kit-glow-c1) 0%, transparent 65%);
+}
+
+html[data-kit="apple"] :is(.hero-glow__blob--two, .story__glow--two) {
+  background: radial-gradient(circle, var(--kit-glow-c2) 0%, transparent 65%);
+}
+
+html[data-kit="apple"] :is(.hero-glow__blob--three, .story__glow--three) {
+  background: radial-gradient(circle, var(--kit-glow-c3) 0%, transparent 65%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-kit="apple"] .hero-glow,
+  html[data-kit="apple"] .story__bg {
+    animation: none;
+  }
+}
+
 /* Desktop nav as a segmented control. */
 @media (min-width: 768px) {
   html[data-kit="apple"] .site-nav__track {
