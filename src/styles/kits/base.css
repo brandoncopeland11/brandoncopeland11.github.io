@@ -27,9 +27,9 @@ html[data-kit]:not([data-kit="original"]) {
     outline-color: var(--color-focus);
   }
 
-  /* Hero: flat background, no animated glow */
+  /* Hero: flat background unless the kit opts back into the glow */
   & .hero-glow {
-    display: none;
+    display: var(--kit-hero-glow, none);
   }
 
   & .section--hero {
@@ -333,6 +333,192 @@ html[data-kit]:not([data-kit="original"]) {
     border-radius: var(--kit-radius-card);
     background: var(--color-surface);
     box-shadow: var(--kit-shadow-card);
+  }
+}
+
+/* "Get to know me" story: follows the kit surfaces and theme instead of the fixed dark glass look. */
+html[data-kit]:not([data-kit="original"]) {
+  & .story {
+    --story-ink: var(--color-text);
+    --story-muted: var(--color-muted);
+    --story-faint: var(--color-border);
+    --story-glass: var(--color-surface);
+    --story-glass-border: var(--kit-card-border);
+    background: var(--color-bg);
+  }
+
+  & .story-backdrop {
+    background: var(--color-bg);
+  }
+
+  & .story__bg {
+    display: var(--kit-story-glow, none);
+  }
+
+  & .story__glow {
+    opacity: 0.42;
+    mix-blend-mode: normal;
+  }
+
+  & .story__glow--three {
+    opacity: 0.32;
+  }
+
+  &[data-theme="dark"] .story__glow {
+    opacity: 0.55;
+    mix-blend-mode: screen;
+  }
+
+  &[data-theme="dark"] .story__glow--three {
+    opacity: 0.4;
+  }
+
+  & .story__segment-fill {
+    background: var(--kit-accent);
+  }
+
+  & .story__segment.is-done .story__segment-fill {
+    background: var(--color-text);
+  }
+
+  & .story__avatar {
+    padding: 0;
+    background: none;
+    border-radius: var(--kit-radius-avatar);
+  }
+
+  & .story__control,
+  & .story__nav {
+    border: 1px solid var(--kit-card-border);
+    border-radius: var(--kit-radius-control);
+    background: var(--color-surface);
+    color: var(--color-text);
+    box-shadow: var(--kit-shadow-card);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    & .story__control:hover {
+      background: var(--color-surface-muted);
+      transform: none;
+    }
+
+    & .story__nav:hover {
+      background: var(--color-surface-muted);
+      transform: translateY(-50%);
+    }
+  }
+
+  & .story-slide__kicker {
+    color: var(--color-text-tertiary);
+    font-weight: var(--kit-heading-weight);
+    letter-spacing: 0;
+    text-transform: none;
+  }
+
+  & .story-slide__title {
+    font-weight: var(--kit-display-weight);
+    letter-spacing: var(--kit-display-tracking);
+  }
+
+  & .story-slide--intro .story-slide__title,
+  & .story-stat__value {
+    background: none;
+    color: var(--color-text);
+    animation: none;
+  }
+
+  & .story-slide.is-active.story-slide--intro .story-slide__title {
+    animation: story-rise 0.75s var(--ease) both;
+    animation-delay: calc(0.08s + var(--story-i, 0) * 0.07s);
+  }
+
+  & .story-stat__value {
+    font-weight: var(--kit-display-weight);
+  }
+
+  & .story-stat,
+  & .story-pillar,
+  & .story-timeline__item {
+    border: 1px solid var(--kit-card-border);
+    border-radius: var(--kit-radius-card);
+    background: var(--color-surface);
+    box-shadow: var(--kit-shadow-card);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  & .story-pillar__icon,
+  & .story-pillar:nth-child(n) .story-pillar__icon {
+    border-radius: var(--kit-radius-card-sm);
+    background: color-mix(in srgb, var(--kit-accent) 14%, var(--color-surface));
+    color: var(--kit-accent);
+  }
+
+  & .story-pillar__copy strong,
+  & .story-timeline__copy strong {
+    font-weight: var(--kit-heading-weight);
+  }
+
+  & .story-timeline__item.is-current {
+    border-color: var(--kit-accent);
+    background: var(--color-surface);
+    box-shadow: var(--kit-shadow-card);
+  }
+
+  & .story-timeline__logo {
+    border-radius: var(--kit-radius-logo);
+  }
+
+  & .story-visual {
+    border-radius: var(--kit-radius-card);
+    background: var(--color-surface-muted);
+    box-shadow: var(--kit-shadow-card);
+  }
+
+  & .story-portrait__ring {
+    display: none;
+  }
+
+  & .story-portrait img {
+    border: 0;
+    border-radius: var(--kit-radius-card);
+    box-shadow: var(--kit-shadow-card);
+  }
+
+  & .story-quote {
+    border-left-color: var(--kit-accent);
+  }
+
+  & .story-link {
+    border: 1px solid var(--kit-secondary-border);
+    border-radius: var(--kit-radius-control);
+    background: var(--kit-secondary-bg);
+    color: var(--kit-secondary-fg);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  & .story-link--primary {
+    border-color: var(--kit-primary-bg);
+    background: var(--kit-primary-bg);
+    color: var(--kit-primary-fg);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    & .story-link:hover {
+      border-color: var(--kit-secondary-hover-border, var(--kit-secondary-border));
+      background: var(--kit-secondary-hover);
+      color: var(--kit-secondary-hover-fg, var(--kit-secondary-fg));
+      transform: none;
+    }
+
+    & .story-link--primary:hover {
+      border-color: var(--kit-primary-hover);
+      background: var(--kit-primary-hover);
+      color: var(--kit-primary-fg);
+    }
   }
 }
 

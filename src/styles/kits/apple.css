@@ -1,7 +1,8 @@
-/* Apple Human Interface Guidelines: SF Pro, grouped surfaces, pill buttons, segmented nav. */
+/* Apple Human Interface Guidelines: grouped surfaces, pill buttons, segmented nav. Keeps Switzer and the hero glow. */
 html[data-kit="apple"] {
-  --kit-font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Helvetica Neue",
-    Helvetica, Arial, sans-serif;
+  --kit-font: "Switzer", system-ui, -apple-system, sans-serif;
+  --kit-hero-glow: block;
+  --kit-story-glow: block;
   --kit-heading-weight: 600;
   --kit-heading-tracking: -0.015em;
   --kit-display-weight: 600;
