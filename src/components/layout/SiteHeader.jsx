@@ -4,7 +4,6 @@ import { SiteLogo } from "./SiteLogo.jsx";
 import { ThemeToggle } from "./ThemeToggle.jsx";
 
 const NAV_LINKS = [
-  { id: "hero", label: "Home" },
   { id: "work", label: "Work" },
   { id: "approach", label: "Approach" },
   { id: "about", label: "About" },
@@ -14,16 +13,13 @@ const LOCK_RELEASE_MS = 1000;
 
 const resolveSectionFromScroll = () => {
   const sections = NAV_LINKS.map(({ id }) => document.getElementById(id)).filter(Boolean);
-  if (!sections.length) return "hero";
-
   const activationLine = window.innerHeight * 0.38;
-  const activeSection =
-    sections
-      .slice()
-      .reverse()
-      .find((section) => section.getBoundingClientRect().top <= activationLine) ?? sections[0];
+  const activeSection = sections
+    .slice()
+    .reverse()
+    .find((section) => section.getBoundingClientRect().top <= activationLine);
 
-  return activeSection.id;
+  return activeSection?.id ?? "";
 };
 
 export function SiteHeader({ isHome = false }) {

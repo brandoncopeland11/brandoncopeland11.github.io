@@ -35,6 +35,7 @@
   --color-surface: #ffffff;
   --color-surface-muted: #e8e8ed;
   --color-surface-raised: #ffffff;
+  --color-section-alt: #e8e8ed;
   --color-header-bg: rgb(251 251 253 / 0.8);
   --color-text: #1d1d1f;
   --color-muted: #424245;
@@ -97,6 +98,7 @@
   --color-surface: #1c1c1e;
   --color-surface-muted: #2c2c2e;
   --color-surface-raised: #1c1c1e;
+  --color-section-alt: #111113;
   --color-header-bg: rgb(22 22 23 / 0.8);
   --color-text: #f5f5f7;
   --color-muted: #a1a1a6;
@@ -968,7 +970,7 @@ html.is-hero-intro-pending.is-hero-intro-revealed :is(.hero-title, .hero-actions
   z-index: 2;
   margin-top: calc(-1 * var(--hero-work-overlap));
   padding-top: 0;
-  border-top: 0;
+  border-block: 0;
   background: linear-gradient(to bottom, transparent 0%, var(--color-bg) min(12vh, 7rem));
 }
 
@@ -1583,6 +1585,11 @@ a.work-card:is(:focus-visible, :active) {
 
 .about-tools {
   margin-top: 1.75rem;
+}
+
+.section--approach {
+  border-bottom: 0;
+  background: var(--color-section-alt);
 }
 
 .section--approach .section-header p {
