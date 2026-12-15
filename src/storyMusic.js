@@ -37,6 +37,7 @@ export const createStoryMusic = ({ src, volume = 0.35, fadeMs = 900 }) => {
     if (!AudioContextClass) return;
 
     context = new AudioContextClass();
+    audio.volume = 1;
     gain = context.createGain();
     gain.gain.value = 0;
     context.createMediaElementSource(audio).connect(gain).connect(context.destination);
