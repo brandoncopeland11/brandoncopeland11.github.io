@@ -192,6 +192,70 @@ html[data-kit="apple"] :is(.hero-glow__blob--three, .story__glow--three) {
   }
 }
 
+/* Background previews, chosen with html[data-hero-bg]. */
+html[data-kit] {
+  --bg-tint: 22%;
+}
+
+html[data-kit][data-theme="dark"] {
+  --bg-tint: 24%;
+}
+
+html[data-kit][data-hero-bg="soft"] :is(.hero-glow__blob, .story__glow, .story__glow--three) {
+  opacity: 0.22;
+  filter: blur(100px);
+}
+
+html[data-kit][data-theme="dark"][data-hero-bg="soft"] :is(.hero-glow__blob, .story__glow, .story__glow--three) {
+  opacity: 0.28;
+}
+
+html[data-hero-bg]:not([data-hero-bg="soft"]) :is(.hero-glow__blob, .story__glow) {
+  display: none;
+}
+
+html[data-hero-bg]:not([data-hero-bg="soft"]) :is(.hero-glow, .story__bg) {
+  animation: none;
+}
+
+html[data-hero-bg="spotlight"] :is(.hero-glow, .story__bg) {
+  background: radial-gradient(
+    ellipse 70% 55% at 50% 0%,
+    color-mix(in srgb, var(--kit-accent) var(--bg-tint), transparent),
+    transparent 75%
+  );
+}
+
+html[data-hero-bg="mesh"] :is(.hero-glow, .story__bg) {
+  background:
+    radial-gradient(
+      ellipse 60% 60% at 0% 0%,
+      color-mix(in srgb, var(--kit-accent) var(--bg-tint), transparent),
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 55% 55% at 100% 100%,
+      color-mix(in srgb, #5e5ce6 var(--bg-tint), transparent),
+      transparent 70%
+    );
+}
+
+html[data-hero-bg="grid"] :is(.hero-glow, .story__bg) {
+  background:
+    radial-gradient(circle, color-mix(in srgb, var(--color-text) 14%, transparent) 1px, transparent 1.5px) 0 0 / 22px 22px,
+    radial-gradient(
+      ellipse 70% 55% at 50% 0%,
+      color-mix(in srgb, var(--kit-accent) calc(var(--bg-tint) * 0.6), transparent),
+      transparent 75%
+    );
+  -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 30%, #000 30%, transparent 80%);
+  mask-image: radial-gradient(ellipse 85% 75% at 50% 30%, #000 30%, transparent 80%);
+}
+
+html[data-hero-bg="grid"] :is(.hero-glow__grain, .story__grain) {
+  display: none;
+}
+
 /* Desktop nav as a segmented control. */
 @media (min-width: 768px) {
   html[data-kit="apple"] .site-nav__track {
