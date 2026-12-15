@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useScrollReveal } from "../../hooks/useScrollReveal.js";
 import { SiteFooter } from "../layout/SiteFooter.jsx";
-import { SiteHeader } from "../layout/SiteHeader.jsx";
+import { CaseStudyHeader } from "./CaseStudyHeader.jsx";
 import { LightboxProvider } from "./Lightbox.jsx";
 
 const SUBNAV_ACTIVE_OFFSET_PX = 140;
@@ -121,7 +121,7 @@ export function CaseStudyLayout({ children }) {
       <div ref={progressRef} className="case-study-scroll-progress" aria-hidden="true">
         <span className="case-study-scroll-progress__bar" />
       </div>
-      <SiteHeader />
+      <CaseStudyHeader />
       {sections.length > 0 && (
         <nav className="case-study-subnav" aria-label="Case study sections">
           {sections.map(({ id, label }) => (

@@ -3,7 +3,7 @@ import { projects } from "../../data/projects.js";
 const basename = (path) =>
   (path || "").split("?")[0].split("#")[0].replace(/\/+$/, "").split("/").pop();
 
-const getNextProject = () => {
+export const getNextProject = () => {
   const navigable = projects.filter(
     (project) =>
       project.href && project.isNavigable !== false && project.includeInNextProject !== false
