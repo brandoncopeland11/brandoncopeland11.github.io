@@ -4,6 +4,7 @@ import { Story } from "../../components/story/Story.jsx";
 import { useInitialHashScroll } from "../../hooks/useInitialHashScroll.js";
 import { useScrollReveal } from "../../hooks/useScrollReveal.js";
 import { AboutSection } from "./AboutSection.jsx";
+import { ApproachSection } from "./ApproachSection.jsx";
 import { Hero } from "./Hero.jsx";
 import { WorkSection } from "./WorkSection.jsx";
 
@@ -22,6 +23,7 @@ export function HomePage() {
           <Hero />
           <WorkSection />
         </div>
+        <ApproachSection />
         <AboutSection />
       </main>
       <SiteFooter />

@@ -1570,6 +1570,62 @@ a.work-card:is(:focus-visible, :active) {
   margin-top: 1.75rem;
 }
 
+.section--approach .section-header p {
+  max-width: 52ch;
+}
+
+.approach-list {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 768px) {
+  .approach-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+  }
+}
+
+.approach-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1.375rem;
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+
+.approach-card__icon {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin-bottom: 0.5rem;
+  border-radius: var(--radius-card-sm);
+  background: color-mix(in srgb, var(--accent) 14%, var(--color-surface));
+  color: var(--accent);
+  font-size: 1.5rem;
+  font-variation-settings: "FILL" 1;
+}
+
+.approach-card__title {
+  margin: 0;
+  font-size: 1.25rem;
+  line-height: 1.25;
+}
+
+.approach-card__body {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
 .about-tools__heading {
   margin: 0 0 0.75rem;
   font-size: 0.8125rem;
