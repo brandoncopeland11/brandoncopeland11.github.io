@@ -1,25 +1,4 @@
-const PRINCIPLES = [
-  {
-    icon: "travel_explore",
-    title: "Led by research",
-    body: "I build products on research and pivot quickly when the signals change.",
-  },
-  {
-    icon: "science",
-    title: "Experiment to learn",
-    body: "I test ideas early to learn fast, without compromising design standards or business goals. The learning never stops.",
-  },
-  {
-    icon: "dashboard_customize",
-    title: "Design the system",
-    body: "I design the system as a whole, not just individual screens, so every page feels consistent.",
-  },
-  {
-    icon: "groups",
-    title: "Collaboration is key",
-    body: "I work closely with my team to understand what we're building and where the limits are, keeping everyone aligned along the way.",
-  },
-];
+import { approachIntro, approachPrinciples } from "../../data/approach.js";
 
 export function ApproachSection() {
   return (
@@ -27,10 +6,10 @@ export function ApproachSection() {
       <div className="container">
         <header className="section-header">
           <h2 id="approach-heading">Approach</h2>
-          <p>The design strategy I hold myself to on every project.</p>
+          <p>{approachIntro}</p>
         </header>
         <ul className="approach-list">
-          {PRINCIPLES.map((principle) => (
+          {approachPrinciples.map((principle) => (
             <li key={principle.title} className="approach-card">
               <span className="material-symbols-rounded approach-card__icon" aria-hidden="true">
                 {principle.icon}

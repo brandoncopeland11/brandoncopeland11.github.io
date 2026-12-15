@@ -1,4 +1,5 @@
 import profilePhoto from "../assets/profilepic.jpeg";
+import { approachIntro, approachPrinciples } from "./approach.js";
 const collectionAdsCompare = "/case-studies/project-one/Legacy vs Collection Ad.png";
 const collectionAdsSolution = "/case-studies/project-one/Solution.png";
 const collectionAdsHover = "/case-studies/project-one/thumbnail-hover.png";
@@ -50,32 +51,11 @@ export const storySlides = [
   {
     id: "approach",
     kind: "pillars",
-    chapter: "How I work",
-    duration: 11,
-    kicker: "How I work",
-    title: "Research first, craft always, AI where it speeds things up.",
-    pillars: [
-      {
-        icon: "forum",
-        title: "Grounded in research",
-        body: "I plan and run usability studies so decisions are backed by real users, not opinions.",
-      },
-      {
-        icon: "handshake",
-        title: "Always collaborating",
-        body: "I'm in constant conversation with product and engineering partners, from shaping strategy to reviewing what ships.",
-      },
-      {
-        icon: "dashboard_customize",
-        title: "Built to scale",
-        body: "Design systems and component libraries that keep teams fast and products consistent.",
-      },
-      {
-        icon: "bolt",
-        title: "Prototyped in code",
-        body: "Cursor and Claude help me prototype complex interactions quickly. This site is one of them.",
-      },
-    ],
+    chapter: "Approach",
+    duration: 12,
+    kicker: "Approach",
+    title: approachIntro,
+    pillars: approachPrinciples,
   },
   {
     id: "career",
