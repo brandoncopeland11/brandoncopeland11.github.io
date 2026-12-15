@@ -1,5 +1,5 @@
-import { cpSync, existsSync, mkdirSync, readFileSync } from "fs";
-import { dirname, resolve } from "path";
+import { resolve } from "path";
+import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
 
 const repositoryName = process.env.GITHUB_REPOSITORY?.split("/")[1] ?? "";
@@ -33,43 +33,13 @@ const pages = {
   "flyer-swiping": resolve(__dirname, "case-studies/flyer-swiping/index.html"),
 };
 
-// Vite rewrites src on images, but case-study videos use data-src so they stay
-// lazy. Those files are not imported anywhere else, so copy them into dist.
-const copyDataSrcAssets = () => ({
-  name: "copy-data-src-assets",
-  apply: "build",
-  closeBundle() {
-    const pattern = /data-src="([^"]+)"/g;
-    const copied = new Set();
-
-    for (const htmlFile of Object.values(pages)) {
-      const html = readFileSync(htmlFile, "utf8");
-      for (const match of html.matchAll(pattern)) {
-        const url = decodeURIComponent(match[1]);
-        if (!url.startsWith("/") || url.startsWith("//") || copied.has(url)) continue;
-
-        const relativePath = url.slice(1);
-        const sourcePath = resolve(__dirname, relativePath);
-        if (!existsSync(sourcePath)) {
-          throw new Error(`Missing file referenced by data-src: ${url}`);
-        }
-
-        const destinationPath = resolve(__dirname, "dist", relativePath);
-        mkdirSync(dirname(destinationPath), { recursive: true });
-        cpSync(sourcePath, destinationPath);
-        copied.add(url);
-      }
-    }
-  },
-});
-
 export default defineConfig({
   base: process.env.GITHUB_ACTIONS && repositoryName && !isUserPage ? `/${repositoryName}/` : "/",
-  plugins: [cssBeforeJs(), copyDataSrcAssets()],
+  plugins: [react(), cssBeforeJs()],
   server: {
     watch: {
       ignored: [
-        "**/case-studies/**/images/**",
+        "**/public/case-studies/**",
         "**/.tmp_*/**",
       ],
     },
@@ -77,6 +47,9 @@ export default defineConfig({
   build: {
     rollupOptions: {
       input: pages,
+      output: {
+        manualChunks: (id) => (id.includes("node_modules") ? "vendor" : undefined),
+      },
     },
   },
 });

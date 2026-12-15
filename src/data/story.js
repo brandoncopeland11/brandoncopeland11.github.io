@@ -1,10 +1,10 @@
 import profilePhoto from "../assets/profilepic.jpeg";
-import collectionAdsCompare from "../../case-studies/project-one/Legacy vs Collection Ad.png";
-import collectionAdsSolution from "../../case-studies/project-one/Solution.png";
-import collectionAdsHover from "../../case-studies/project-one/thumbnail-hover.png";
-import addToListThumbnail from "../../case-studies/project-two/images/thumbnail-default.png";
-import flyerSwipingThumbnail from "../../case-studies/project-four/thumbnail-default.webp";
-import fusionPlayThumbnail from "../../case-studies/project-five/thumbnail-default.webp";
+const collectionAdsCompare = "/case-studies/project-one/Legacy vs Collection Ad.png";
+const collectionAdsSolution = "/case-studies/project-one/Solution.png";
+const collectionAdsHover = "/case-studies/project-one/thumbnail-hover.png";
+const addToListThumbnail = "/case-studies/project-two/images/thumbnail-default.png";
+const flyerSwipingThumbnail = "/case-studies/project-four/thumbnail-default.webp";
+const fusionPlayThumbnail = "/case-studies/project-five/thumbnail-default.webp";
 
 const flippLogo = "/assets/logos/flipp.png";
 const innosoftLogo = "/assets/logos/innosoft.png";

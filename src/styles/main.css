@@ -4940,10 +4940,6 @@ html[data-theme="dark"] .case-study-page--project-one .case-study-production-car
   outline-offset: 3px;
 }
 
-body.is-case-study-lightbox-open {
-  overflow: hidden;
-}
-
 .case-study-lightbox {
   position: fixed;
   inset: 0;
@@ -4953,15 +4949,13 @@ body.is-case-study-lightbox-open {
   padding: clamp(1rem, 4vw, 2.5rem);
 }
 
-.case-study-lightbox[hidden] {
-  display: none;
-}
-
 .case-study-lightbox__backdrop {
-  position: absolute;
+  position: fixed;
   inset: 0;
+  z-index: 1100;
   background: #000000d1;
   backdrop-filter: blur(6px);
+  transition: opacity 0.2s var(--ease);
 }
 
 .case-study-lightbox__dialog {
@@ -4973,6 +4967,27 @@ body.is-case-study-lightbox-open {
   flex-direction: column;
   align-items: stretch;
   gap: 0.75rem;
+  outline: none;
+  transition: opacity 0.2s var(--ease), transform 0.2s var(--ease);
+}
+
+.case-study-lightbox__backdrop[data-starting-style],
+.case-study-lightbox__backdrop[data-ending-style],
+.case-study-lightbox__dialog[data-starting-style],
+.case-study-lightbox__dialog[data-ending-style] {
+  opacity: 0;
+}
+
+.case-study-lightbox__dialog[data-starting-style],
+.case-study-lightbox__dialog[data-ending-style] {
+  transform: scale(0.97);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .case-study-lightbox__backdrop,
+  .case-study-lightbox__dialog {
+    transition: none;
+  }
 }
 
 .case-study-lightbox__figure {

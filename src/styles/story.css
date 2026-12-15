@@ -32,6 +32,9 @@ body.is-story-open {
 
   position: fixed;
   inset: 0;
+  z-index: 1200;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
   width: 100%;
   max-width: none;
   height: 100%;
@@ -43,22 +46,28 @@ body.is-story-open {
   background: #07050d;
   color: var(--story-ink);
   font-family: inherit;
+  outline: none;
   transition: --story-c1 1.2s var(--ease), --story-c2 1.2s var(--ease),
     --story-c3 1.2s var(--ease);
 }
 
-.story[open] {
-  display: grid;
-  grid-template-rows: auto minmax(0, 1fr);
+.story[data-open] {
   animation: story-open 0.5s var(--ease) both;
 }
 
-.story.is-closing {
+.story[data-closed] {
   animation: story-close 0.32s var(--ease-crossfade-out) both;
 }
 
-.story::backdrop {
+.story-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1199;
   background: #07050d;
+}
+
+.story-backdrop[data-closed] {
+  animation: story-close 0.32s var(--ease-crossfade-out) both;
 }
 
 /* Animated colour field */
@@ -956,8 +965,9 @@ body.is-story-open {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .story[open],
-  .story.is-closing,
+  .story[data-open],
+  .story[data-closed],
+  .story-backdrop[data-closed],
   .story__glow,
   .story-portrait__ring,
   .story__control--sound.is-awaiting,

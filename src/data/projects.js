@@ -1,10 +1,10 @@
-import collectionAdsThumbnail from "../../case-studies/project-one/thumbnail-default.png";
-import collectionAdsHover from "../../case-studies/project-one/thumbnail-hover.png";
-import addToListThumbnail from "../../case-studies/project-two/images/thumbnail-default.png";
-import addToListHover from "../../case-studies/project-two/images/thumbnail-hover.png";
-import scoreSubmissionThumbnail from "../../case-studies/project-three/thumbnail-default.webp";
-import flyerSwipingThumbnail from "../../case-studies/project-four/thumbnail-default.webp";
-import fusionPlayThumbnail from "../../case-studies/project-five/thumbnail-default.webp";
+const collectionAdsThumbnail = "/case-studies/project-one/thumbnail-default.png";
+const collectionAdsHover = "/case-studies/project-one/thumbnail-hover.png";
+const addToListThumbnail = "/case-studies/project-two/images/thumbnail-default.png";
+const addToListHover = "/case-studies/project-two/images/thumbnail-hover.png";
+const scoreSubmissionThumbnail = "/case-studies/project-three/thumbnail-default.webp";
+const flyerSwipingThumbnail = "/case-studies/project-four/thumbnail-default.webp";
+const fusionPlayThumbnail = "/case-studies/project-five/thumbnail-default.webp";
 
 const flippLogo = "/assets/logos/flipp.png";
 const innosoftLogo = "/assets/logos/innosoft.png";
