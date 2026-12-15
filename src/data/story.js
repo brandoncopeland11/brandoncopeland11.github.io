@@ -19,7 +19,6 @@ const FLYER_SWIPING = "/case-studies/flyer-swiping/";
  * "Get to know me in 2 mins" story slides.
  * kind: "intro" | "stats" | "pillars" | "timeline" | "case" | "outro"
  * duration: seconds the slide stays up before auto-advancing.
- * colors: three background glow colours the story blends between.
  * chapter: short label shown in the story header.
  * links: deep links into case study sections (or anywhere else).
  */
@@ -29,7 +28,6 @@ export const storySlides = [
     kind: "intro",
     chapter: "Hello",
     duration: 9,
-    colors: ["#a78bfa", "#f472b6", "#38bdf8"],
     photo: profilePhoto,
     kicker: "Get to know me in 2 mins",
     title: "Hi, I'm Brandon",
@@ -40,7 +38,6 @@ export const storySlides = [
     kind: "stats",
     chapter: "At a glance",
     duration: 10,
-    colors: ["#38bdf8", "#818cf8", "#cbe6a0"],
     kicker: "At a glance",
     title: "The short version, by the numbers.",
     stats: [
@@ -55,7 +52,6 @@ export const storySlides = [
     kind: "pillars",
     chapter: "How I work",
     duration: 11,
-    colors: ["#ff9466", "#f472b6", "#a78bfa"],
     kicker: "How I work",
     title: "Research first, craft always, AI where it speeds things up.",
     pillars: [
@@ -86,7 +82,6 @@ export const storySlides = [
     kind: "timeline",
     chapter: "Career",
     duration: 12,
-    colors: ["#cbe6a0", "#38bdf8", "#818cf8"],
     kicker: "Where I've been",
     title: "From web developer to leading product design.",
     body: "A front-end background means I design with implementation in mind and speak engineering's language.",
@@ -96,7 +91,6 @@ export const storySlides = [
     kind: "case",
     chapter: "Case study · Flipp",
     duration: 11,
-    colors: ["#38bdf8", "#a78bfa", "#f472b6"],
     logo: flippLogo,
     kicker: "Case study 1 · Collection Ads",
     title: "Static banners earned revenue, but only a 0.29% CTR.",
@@ -112,7 +106,6 @@ export const storySlides = [
     kind: "case",
     chapter: "Case study · Flipp",
     duration: 11,
-    colors: ["#a78bfa", "#818cf8", "#38bdf8"],
     logo: flippLogo,
     kicker: "Case study 1 · Collection Ads",
     title: "Video plus a shoppable carousel, validated with 84 users.",
@@ -129,7 +122,6 @@ export const storySlides = [
     kind: "case",
     chapter: "Case study · Flipp",
     duration: 10,
-    colors: ["#f472b6", "#ff9466", "#a78bfa"],
     logo: flippLogo,
     kicker: "Case study 1 · The result",
     title: "A native ad product that pays off for everyone.",
@@ -149,7 +141,6 @@ export const storySlides = [
     kind: "case",
     chapter: "Case study · Flipp",
     duration: 11,
-    colors: ["#cbe6a0", "#38bdf8", "#a78bfa"],
     logo: flippLogo,
     kicker: "Case study 2 · Add to list",
     title: "57% of users added items. Only 38% ever opened their list.",
@@ -167,7 +158,6 @@ export const storySlides = [
     kind: "case",
     chapter: "Case study · Flipp",
     duration: 11,
-    colors: ["#38bdf8", "#cbe6a0", "#ff9466"],
     logo: flippLogo,
     kicker: "Case study 3 · Flyer swiping",
     title: "Flyers held 71% of session time but hadn't changed in 5 years.",
@@ -188,7 +178,6 @@ export const storySlides = [
     kind: "case",
     chapter: "Earlier work · InnoSoft",
     duration: 9,
-    colors: ["#ff9466", "#a78bfa", "#f472b6"],
     logo: innosoftLogo,
     kicker: "Before Flipp · InnoSoft Canada",
     title: "Took a new product from first concept to 30k+ users.",
@@ -213,7 +202,6 @@ export const storySlides = [
     kind: "outro",
     chapter: "Let's talk",
     duration: 10,
-    colors: ["#a78bfa", "#f472b6", "#cbe6a0"],
     photo: profilePhoto,
     kicker: "That's me in 2 mins",
     title: "If this sounds like your team, let's talk.",

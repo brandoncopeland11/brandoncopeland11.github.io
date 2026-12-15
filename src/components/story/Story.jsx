@@ -343,7 +343,6 @@ export function Story() {
   };
 
   const isAudible = isSoundOn && !isAwaitingGesture;
-  const colorStyle = Object.fromEntries(slide.colors.map((color, i) => [`--story-c${i + 1}`, color]));
 
   return (
     <Dialog.Root
@@ -365,18 +364,12 @@ export function Story() {
             .filter(Boolean)
             .join(" ")}
           data-direction={direction}
-          style={colorStyle}
           aria-label="Get to know Brandon in 2 minutes"
           initialFocus={stageRef}
           finalFocus={() => restoreFocusRef.current}
           onKeyDown={handleKeyDown}
         >
-          <div className="story__bg" aria-hidden="true">
-            <span className="story__glow story__glow--one" />
-            <span className="story__glow story__glow--two" />
-            <span className="story__glow story__glow--three" />
-            <span className="story__grain" />
-          </div>
+          <div className="story__bg" aria-hidden="true" />
           <div className="story__chrome">
             <div className="story__progress" role="group" aria-label="Story chapters">
               {storySlides.map((item, i) => (

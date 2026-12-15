@@ -10,10 +10,9 @@ const flippLogo = "/assets/logos/flipp.png";
 const innosoftLogo = "/assets/logos/innosoft.png";
 
 /**
- * Case studies shown in the masonry/bento grid and used to drive the
+ * Case studies shown in the work list and used to drive the
  * "next project" navigation at the bottom of each case study page.
  * Order here is the canonical project order (and the cycle order).
- * size: "feature" (big, top-left) | "wide-tall" | "tall" | "wide" | "default"
  * featured: shows a "Featured" tag on the tile.
  * company, role, focus: shown under the title, separated by ·
  * image / imageHover: thumbnail pair for default and hover states.
@@ -34,7 +33,6 @@ export const projects = [
     logo: flippLogo,
     href: "/case-studies/collection-ads/",
     headerImage: "/case-studies/project-one/thumbnail-default.png",
-    size: "feature",
     featured: true,
     image: collectionAdsThumbnail,
     imageHover: collectionAdsHover,
@@ -52,7 +50,6 @@ export const projects = [
     logo: flippLogo,
     href: "/case-studies/add-to-list-ux/",
     headerImage: "/case-studies/project-two/images/Intro1.png",
-    size: "default",
     image: addToListThumbnail,
     imageHover: addToListHover,
     imageAlt: "Flipp add to list UX: search results and flyer add-to-list flows",
@@ -69,7 +66,6 @@ export const projects = [
     openInNewTab: true,
     includeInNextProject: false,
     headerColor: "#2b2233",
-    size: "default",
     image: scoreSubmissionThumbnail,
     imageAlt: "Fusion efficient score submission: tablet scoring interface",
   },
@@ -87,7 +83,6 @@ export const projects = [
     image: flyerSwipingThumbnail,
     imageAlt: "Flipp flyer swiping case study cover image.",
     headerColor: "#1f2b26",
-    size: "default",
   },
   {
     title: "Launched a 0-to-1 product to 30k+ users",
@@ -101,7 +96,6 @@ export const projects = [
     openInNewTab: true,
     includeInNextProject: false,
     headerColor: "#2b2730",
-    size: "wide",
     image: fusionPlayThumbnail,
     imageAlt: "Fusion Play product overview cover image",
     imagePosition: "top",

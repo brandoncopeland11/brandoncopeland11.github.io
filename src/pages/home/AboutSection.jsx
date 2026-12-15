@@ -32,9 +32,7 @@ const formatExperienceYears = (item) => {
 };
 
 function ExperienceCard({ item }) {
-  const logoClass = item.logoClass
-    ? ` ${item.logoClass.replace("experience-item__logo", "experience-card__logo")}`
-    : "";
+  const logoClass = item.logoClass ? ` ${item.logoClass}` : "";
 
   return (
     <li className={`experience-card${item.highlighted ? " experience-card--highlighted" : ""}`}>

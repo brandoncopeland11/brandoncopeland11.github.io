@@ -184,7 +184,6 @@ export function StorySlide({
   if (slide.kind === "intro" || slide.kind === "outro") {
     visual = (
       <div className="story-portrait" {...stagger()}>
-        <span className="story-portrait__ring" aria-hidden="true" />
         <img src={slide.photo} alt="Portrait of Brandon Copeland" width="320" height="400" decoding="async" />
       </div>
     );

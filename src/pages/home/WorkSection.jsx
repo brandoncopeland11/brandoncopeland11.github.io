@@ -1,10 +1,5 @@
 import { Fragment } from "react";
 import { projects } from "../../data/projects.js";
-
-// The grid layout is kept for local reference only: open the dev server with ?view=grid.
-const isGridView =
-  import.meta.env.DEV && new URLSearchParams(window.location.search).get("view") === "grid";
-
 function WorkCardMedia({ project }) {
   const imageAlt = project.imageAlt || project.title;
   const positionClass = project.imagePosition ? ` work-card__image--${project.imagePosition}` : "";
@@ -126,11 +121,6 @@ function WorkCard({ project }) {
             </span>
           )}
         </div>
-        {project.openInNewTab && (
-          <span className="material-symbols-rounded work-card__external-icon" aria-hidden="true">
-            arrow_outward
-          </span>
-        )}
       </div>
     </CardTag>
   );
@@ -146,16 +136,9 @@ export function WorkSection() {
 
         <div className="work-stack">
           <div className="work-view">
-            <ul
-              className={`work-masonry${isGridView ? "" : " work-masonry--list"}`}
-              id="work-masonry"
-              aria-label="Case studies"
-            >
+            <ul className="work-masonry" id="work-masonry" aria-label="Case studies">
               {projects.map((project) => (
-                <li
-                  key={project.title}
-                  className={`work-masonry__item work-masonry__item--${project.size}`}
-                >
+                <li key={project.title} className="work-masonry__item">
                   <WorkCard project={project} />
                 </li>
               ))}

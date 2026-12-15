@@ -1,4 +1,3 @@
-import { HeroLayoutPicker } from "../../components/layout/HeroLayoutPicker.jsx";
 import { SiteFooter } from "../../components/layout/SiteFooter.jsx";
 import { SiteHeader } from "../../components/layout/SiteHeader.jsx";
 import { Story } from "../../components/story/Story.jsx";
@@ -18,7 +17,6 @@ export function HomePage() {
         Skip to content
       </a>
       <SiteHeader isHome />
-      <HeroLayoutPicker />
       <main id="main">
         <div className="hero-work-cluster">
           <Hero />
