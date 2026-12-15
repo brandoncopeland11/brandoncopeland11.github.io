@@ -76,6 +76,7 @@ html[data-kit]:not([data-kit="original"]) {
   }
 
   & .hero-actions__primary:is(:hover, :focus-visible, :active) {
+    opacity: 1;
     transform: none;
     box-shadow: none;
     border-color: var(--kit-primary-hover);
@@ -84,6 +85,7 @@ html[data-kit]:not([data-kit="original"]) {
   }
 
   & .hero-actions__secondary:is(:hover, :focus-visible, :active) {
+    opacity: 1;
     transform: none;
     border-color: var(--kit-secondary-hover-border, var(--kit-secondary-border));
     background: var(--kit-secondary-hover);
@@ -222,6 +224,7 @@ html[data-kit]:not([data-kit="original"]) {
   }
 
   & .design-samples-link:is(:hover, :focus-visible, :active) {
+    opacity: 1;
     border-color: var(--color-card-hover-border);
     background: var(--kit-card-hover-bg);
   }
@@ -508,6 +511,7 @@ html[data-kit]:not([data-kit="original"]) {
 
   @media (hover: hover) and (pointer: fine) {
     & .story-link:hover {
+      opacity: 1;
       border-color: var(--kit-secondary-hover-border, var(--kit-secondary-border));
       background: var(--kit-secondary-hover);
       color: var(--kit-secondary-hover-fg, var(--kit-secondary-fg));
