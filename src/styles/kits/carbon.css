@@ -1,0 +1,160 @@
+/* IBM Carbon (g10 light / g100 dark): square corners, flat tiles, IBM Plex Sans, blue 60. */
+html[data-kit="carbon"] {
+  --kit-font: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+  --kit-heading-weight: 400;
+  --kit-heading-tracking: 0;
+  --kit-display-weight: 300;
+  --kit-display-tracking: 0;
+
+  --kit-radius-card: 0;
+  --kit-radius-card-sm: 0;
+  --kit-radius-control: 0;
+  --kit-radius-chip: 1rem;
+  --kit-radius-badge: 1rem;
+  --kit-radius-logo: 0;
+  --kit-radius-avatar: 50%;
+
+  --kit-control-height: 3rem;
+  --kit-control-pad: 1rem;
+  --kit-control-font-size: 0.875rem;
+  --kit-control-weight: 400;
+  --kit-header-blur: none;
+
+  --color-bg: #f4f4f4;
+  --color-surface: #ffffff;
+  --color-surface-muted: #e8e8e8;
+  --color-surface-raised: #ffffff;
+  --color-header-bg: #ffffff;
+  --color-logo-bg: #161616;
+  --color-logo-text: #ffffff;
+  --color-text: #161616;
+  --color-muted: #525252;
+  --color-text-tertiary: #6f6f6f;
+  --color-border: #e0e0e0;
+  --color-border-subtle: #e0e0e0;
+  --color-border-default: #c6c6c6;
+  --color-card-hover-border: #8d8d8d;
+  --color-shadow-subtle: transparent;
+  --color-shadow-soft: transparent;
+  --color-focus: #0f62fe;
+  --color-mint: #e8e8e8;
+  --color-accent-border: #0f62fe;
+  --color-bg-faint: #e8e8e8;
+  --color-dribbble-surface: #ffffff;
+  --color-case-study-pill-bg: #ffffff;
+  --color-case-study-pill-border: #e0e0e0;
+  --color-case-study-pill-text: #525252;
+  --color-case-study-placeholder-bg: #e0e0e0;
+  --color-scroll-progress-track: #e0e0e0;
+
+  --kit-accent: #0f62fe;
+  --kit-primary-bg: #0f62fe;
+  --kit-primary-fg: #ffffff;
+  --kit-primary-hover: #0050e6;
+  --kit-secondary-bg: transparent;
+  --kit-secondary-fg: #0f62fe;
+  --kit-secondary-border: #0f62fe;
+  --kit-secondary-hover: #0050e6;
+  --kit-secondary-hover-border: #0050e6;
+  --kit-secondary-hover-fg: #ffffff;
+  --kit-card-border: transparent;
+  --kit-card-hover-bg: #e8e8e8;
+  --kit-shadow-card: none;
+  --kit-shadow-card-hover: none;
+  --kit-badge-bg: #d0e2ff;
+  --kit-badge-fg: #0043ce;
+  --kit-chip-bg: #e0e0e0;
+  --kit-chip-border: transparent;
+  --kit-nav-indicator-bg: #0f62fe;
+  --kit-nav-indicator-shadow: none;
+  --kit-nav-active-fg: #161616;
+}
+
+html[data-kit="carbon"][data-theme="dark"] {
+  --color-bg: #161616;
+  --color-surface: #262626;
+  --color-surface-muted: #333333;
+  --color-surface-raised: #262626;
+  --color-header-bg: #161616;
+  --color-logo-bg: #f4f4f4;
+  --color-logo-text: #161616;
+  --color-text: #f4f4f4;
+  --color-muted: #c6c6c6;
+  --color-text-tertiary: #a8a8a8;
+  --color-border: #393939;
+  --color-border-subtle: #393939;
+  --color-border-default: #525252;
+  --color-card-hover-border: #6f6f6f;
+  --color-shadow-subtle: transparent;
+  --color-shadow-soft: transparent;
+  --color-focus: #ffffff;
+  --color-mint: #393939;
+  --color-accent-border: #4589ff;
+  --color-bg-faint: #262626;
+  --color-dribbble-surface: #262626;
+  --color-case-study-pill-bg: #262626;
+  --color-case-study-pill-border: #393939;
+  --color-case-study-pill-text: #c6c6c6;
+  --color-case-study-placeholder-bg: #393939;
+  --color-scroll-progress-track: #393939;
+
+  --kit-accent: #4589ff;
+  --kit-primary-bg: #0f62fe;
+  --kit-primary-fg: #ffffff;
+  --kit-primary-hover: #0050e6;
+  --kit-secondary-bg: transparent;
+  --kit-secondary-fg: #ffffff;
+  --kit-secondary-border: #ffffff;
+  --kit-secondary-hover: #f4f4f4;
+  --kit-secondary-hover-border: #f4f4f4;
+  --kit-secondary-hover-fg: #161616;
+  --kit-card-hover-bg: #333333;
+  --kit-badge-bg: #0043ce;
+  --kit-badge-fg: #d0e2ff;
+  --kit-chip-bg: #393939;
+  --kit-nav-indicator-bg: #4589ff;
+  --kit-nav-active-fg: #f4f4f4;
+}
+
+/* Carbon buttons: left-aligned label with generous trailing space. */
+html[data-kit="carbon"] .hero-actions__primary:not(.hero-story-cta),
+html[data-kit="carbon"] .hero-actions__secondary {
+  justify-content: flex-start;
+  min-width: 10rem;
+  padding-inline: 1rem 4rem;
+  letter-spacing: 0.01em;
+}
+
+/* Header nav: active item marked by a 3px bar along the bottom edge. */
+html[data-kit="carbon"] .site-nav__indicator {
+  top: auto;
+  bottom: -0.25rem;
+  height: 0.1875rem;
+}
+
+html[data-kit="carbon"]:not([data-kit="original"]) .case-study-page--image-header:not(.is-scrolled) .site-nav__list a.is-active {
+  color: #fff;
+}
+
+html[data-kit="carbon"] .is-scrolled .site-header,
+html[data-kit="carbon"] .case-study-page.is-scrolled .site-header {
+  border-bottom-color: var(--color-border-subtle);
+}
+
+html[data-kit="carbon"] .case-study-subnav a.is-active {
+  background: transparent;
+  color: var(--color-text);
+  box-shadow: inset 0 -0.125rem 0 var(--kit-accent);
+}
+
+html[data-kit="carbon"] .about-tools__heading,
+html[data-kit="carbon"] .case-study-decision dt,
+html[data-kit="carbon"] .eyebrow {
+  letter-spacing: 0.02em;
+  text-transform: none;
+  font-weight: 400;
+}
+
+html[data-kit="carbon"] .work-card__title {
+  font-weight: 400;
+}

@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useKit } from "../../app/kit.js";
 import { useMediaQuery } from "../../hooks/useMediaQuery.js";
 import { SiteLogo } from "./SiteLogo.jsx";
 import { ThemeToggle } from "./ThemeToggle.jsx";
@@ -28,6 +29,7 @@ const resolveSectionFromScroll = () => {
 export function SiteHeader({ isHome = false }) {
   const hrefPrefix = isHome ? "" : "/";
   const isDesktop = useMediaQuery("(min-width: 768px)");
+  const kit = useKit();
   const [isOpen, setIsOpen] = useState(false);
   const [activeId, setActiveId] = useState(isHome ? "" : "work");
   const [indicator, setIndicator] = useState(null);
@@ -112,6 +114,7 @@ export function SiteHeader({ isHome = false }) {
       const linkRect = link.getBoundingClientRect();
       setIndicator({
         left: linkRect.left - trackRect.left,
+        top: linkRect.top - trackRect.top,
         width: linkRect.width,
         height: linkRect.height,
       });
@@ -120,8 +123,12 @@ export function SiteHeader({ isHome = false }) {
     measure();
     window.addEventListener("resize", measure);
     document.fonts?.ready.then(measure);
-    return () => window.removeEventListener("resize", measure);
-  }, [activeId, isDesktop]);
+    document.fonts?.addEventListener("loadingdone", measure);
+    return () => {
+      window.removeEventListener("resize", measure);
+      document.fonts?.removeEventListener("loadingdone", measure);
+    };
+  }, [activeId, isDesktop, kit]);
 
   useEffect(() => () => window.clearTimeout(lockTimerRef.current), []);
 
@@ -153,7 +160,8 @@ export function SiteHeader({ isHome = false }) {
                   ? {
                       left: `${indicator.left}px`,
                       width: `${indicator.width}px`,
-                      height: `${indicator.height}px`,
+                      "--nav-indicator-top": `${indicator.top}px`,
+                      "--nav-indicator-height": `${indicator.height}px`,
                       opacity: 1,
                     }
                   : { opacity: 0 }

@@ -59,9 +59,17 @@
           storedTheme = null;
         }
         document.documentElement.dataset.theme = storedTheme || "dark";
+        const kits = ["original", "shadcn", "carbon", "apple"];
+        let kit = new URLSearchParams(window.location.search).get("kit");
+        try {
+          if (kits.includes(kit)) localStorage.setItem("kit", kit);
+          else kit = localStorage.getItem("kit");
+        } catch {}
+        document.documentElement.dataset.kit = kits.includes(kit) ? kit : "original";
       })();
     </script>
     <link rel="stylesheet" href="/src/styles/main.css" />
+    <link rel="stylesheet" href="/src/styles/kits/index.css" />
     <script type="module" src="/src/entries/flyer-swiping.jsx"></script>
   </head>
   <body class="case-study-page case-study-page--image-header case-study-page--template-compact case-study-page--project-four">

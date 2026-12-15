@@ -3,6 +3,7 @@ import { useScrollReveal } from "../../hooks/useScrollReveal.js";
 import { SiteFooter } from "../layout/SiteFooter.jsx";
 import { SiteHeader } from "../layout/SiteHeader.jsx";
 import { ThemeSwitcher } from "../layout/ThemeToggle.jsx";
+import { KitSwitcher } from "../layout/KitSwitcher.jsx";
 import { LightboxProvider } from "./Lightbox.jsx";
 
 const SUBNAV_ACTIVE_OFFSET_PX = 140;
@@ -133,6 +134,7 @@ export function CaseStudyLayout({ children }) {
         </nav>
       )}
       <ThemeSwitcher />
+      <KitSwitcher />
       <main>{children}</main>
       <SiteFooter simple />
     </LightboxProvider>

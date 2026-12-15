@@ -1,0 +1,347 @@
+/*
+ * Shared rules for every UI kit except "original". Kit files only set the
+ * --kit-* and --color-* tokens consumed here, plus a few signature details.
+ * Prototype device mockups are intentionally untouched: they mirror the Flipp app.
+ */
+html[data-kit]:not([data-kit="original"]) {
+  animation: none;
+  --hero-accent-color: var(--kit-accent);
+  background: var(--color-bg);
+
+  & body {
+    background: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--kit-font);
+    font-feature-settings: var(--kit-font-features, normal);
+  }
+
+  & h1,
+  & h2,
+  & h3,
+  & h4 {
+    font-weight: var(--kit-heading-weight);
+    letter-spacing: var(--kit-heading-tracking);
+  }
+
+  & :focus-visible {
+    outline-color: var(--color-focus);
+  }
+
+  /* Hero: flat background, no animated glow */
+  & .hero-glow {
+    display: none;
+  }
+
+  & .section--hero {
+    background: var(--color-bg);
+  }
+
+  & .section--hero::after {
+    background: linear-gradient(to bottom, transparent, var(--color-bg));
+  }
+
+  & .hero-one-liner {
+    font-weight: var(--kit-display-weight);
+    letter-spacing: var(--kit-display-tracking);
+  }
+
+  & .hero-emoji--wave.is-waving {
+    animation: none;
+  }
+
+  /* Buttons */
+  & .hero-actions__primary,
+  & .hero-actions__secondary {
+    min-height: var(--kit-control-height);
+    padding-inline: var(--kit-control-pad);
+    border-radius: var(--kit-radius-control);
+    font-size: var(--kit-control-font-size);
+    font-weight: var(--kit-control-weight);
+    box-shadow: none;
+    transform: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  & .hero-actions__primary {
+    border: 1px solid var(--kit-primary-bg);
+    background: var(--kit-primary-bg);
+    color: var(--kit-primary-fg);
+  }
+
+  & .hero-actions__secondary {
+    border: 1px solid var(--kit-secondary-border);
+    background: var(--kit-secondary-bg);
+    color: var(--kit-secondary-fg);
+  }
+
+  & .hero-actions__primary:is(:hover, :focus-visible, :active) {
+    transform: none;
+    box-shadow: none;
+    border-color: var(--kit-primary-hover);
+    background: var(--kit-primary-hover);
+    color: var(--kit-primary-fg);
+  }
+
+  & .hero-actions__secondary:is(:hover, :focus-visible, :active) {
+    transform: none;
+    border-color: var(--kit-secondary-hover-border, var(--kit-secondary-border));
+    background: var(--kit-secondary-hover);
+    color: var(--kit-secondary-hover-fg, var(--kit-secondary-fg));
+  }
+
+  /* "Get to know me": a plain primary button instead of the spinning rainbow ring */
+  & .hero-actions__primary.hero-story-cta {
+    gap: 0.5rem;
+    padding: 0 var(--kit-control-pad) 0 0.375rem;
+    border: 1px solid var(--kit-primary-bg);
+    background: var(--kit-primary-bg);
+    color: var(--kit-primary-fg);
+    animation: none;
+  }
+
+  & .hero-actions__primary.hero-story-cta:is(:hover, :focus-visible, :active) {
+    border-color: var(--kit-primary-hover);
+    background: var(--kit-primary-hover);
+    color: var(--kit-primary-fg);
+  }
+
+  & .hero-story-cta::before,
+  & .hero-story-cta::after {
+    display: none;
+  }
+
+  & .hero-story-cta__avatar {
+    width: 1.75rem;
+    height: 1.75rem;
+    background: none;
+    border-radius: var(--kit-radius-avatar);
+  }
+
+  & .hero-story-cta__avatar img {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    border-radius: inherit;
+  }
+
+  & .hero-story-cta__badge,
+  & .hero-story-cta:hover .hero-story-cta__badge {
+    margin-right: 0;
+    padding: 0.125rem 0.375rem 0.125rem 0.25rem;
+    border-radius: var(--kit-radius-badge);
+    background: color-mix(in srgb, var(--kit-primary-fg) 16%, transparent);
+  }
+
+  & .hero-story-cta:hover .hero-story-cta__icon {
+    transform: none;
+  }
+
+  /* Header and nav */
+  & .is-scrolled .site-header,
+  & .site-nav.is-open,
+  & .case-study-page.is-scrolled .site-header {
+    -webkit-backdrop-filter: var(--kit-header-blur);
+    backdrop-filter: var(--kit-header-blur);
+  }
+
+  & .site-nav__indicator {
+    border-radius: var(--kit-radius-control);
+    background: var(--kit-nav-indicator-bg);
+    box-shadow: var(--kit-nav-indicator-shadow);
+  }
+
+  & .site-nav__list a {
+    border-radius: var(--kit-radius-control);
+  }
+
+  & .site-nav__list a.is-active {
+    color: var(--kit-nav-active-fg);
+  }
+
+  & .site-nav__logo-photo {
+    border-radius: var(--kit-radius-avatar);
+  }
+
+  & .theme-toggle {
+    border-radius: var(--kit-radius-control);
+    box-shadow: none;
+    background: var(--color-surface);
+  }
+
+  & .theme-toggle::before {
+    border-radius: max(0px, calc(var(--kit-radius-control) - 0.1875rem));
+    box-shadow: none;
+  }
+
+  /* Work cards */
+  & .work-card {
+    border-radius: var(--kit-radius-card);
+    border-color: var(--kit-card-border);
+    box-shadow: var(--kit-shadow-card);
+  }
+
+  & a.work-card:is(:hover, :focus-visible, :active) {
+    transform: var(--kit-card-hover-transform, none);
+    border-color: var(--color-card-hover-border);
+    box-shadow: var(--kit-shadow-card-hover);
+  }
+
+  & a.work-card:hover .work-card__body {
+    background: var(--kit-card-hover-bg);
+  }
+
+  & .work-card__body {
+    transition: background-color 0.2s ease;
+  }
+
+  & .work-card__badge {
+    border-radius: var(--kit-radius-badge);
+    background: var(--kit-badge-bg);
+    color: var(--kit-badge-fg);
+    font-weight: var(--kit-badge-weight, 500);
+  }
+
+  & .work-card__title {
+    font-weight: var(--kit-heading-weight);
+    letter-spacing: var(--kit-heading-tracking);
+  }
+
+  & .work-card__logo {
+    border-radius: var(--kit-radius-logo);
+  }
+
+  & .design-samples-link,
+  & .design-samples-link:is(:hover, :focus-visible, :active) {
+    border: 1px solid var(--kit-card-border);
+    border-radius: var(--kit-radius-card);
+    background: var(--color-surface);
+    color: var(--color-text);
+    box-shadow: var(--kit-shadow-card);
+    transform: none;
+  }
+
+  & .design-samples-link:is(:hover, :focus-visible, :active) {
+    border-color: var(--color-card-hover-border);
+    background: var(--kit-card-hover-bg);
+  }
+
+  & .design-samples-link:is(:hover, :focus-visible, :active) .design-samples-link__logo {
+    filter: none;
+    transform: none;
+  }
+
+  /* About */
+  & .about-photo {
+    border-radius: var(--kit-radius-card);
+  }
+
+  & .about-tools__chip {
+    border-radius: var(--kit-radius-chip);
+    border-color: var(--kit-chip-border);
+    background: var(--kit-chip-bg);
+    color: var(--kit-chip-fg, var(--color-text));
+  }
+
+  & .experience-card {
+    border-radius: var(--kit-radius-card-sm);
+    border-color: var(--kit-card-border);
+    background: var(--color-surface);
+    box-shadow: var(--kit-shadow-card);
+  }
+
+  & .experience-card--highlighted {
+    border-color: var(--kit-accent);
+  }
+
+  & .experience-card__logo {
+    border-radius: var(--kit-radius-logo);
+  }
+
+  /* Footer */
+  & .contact-card,
+  & .contact-links .contact-card:is(:hover, :focus-visible, :active) {
+    border-color: var(--kit-card-border);
+    border-radius: var(--kit-radius-card);
+    background: var(--color-surface);
+    box-shadow: var(--kit-shadow-card);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    transform: none;
+  }
+
+  & .contact-links .contact-card:is(:hover, :focus-visible, :active) {
+    border-color: var(--color-card-hover-border);
+    background: var(--kit-card-hover-bg);
+    box-shadow: var(--kit-shadow-card-hover);
+    transform: var(--kit-card-hover-transform, none);
+  }
+
+  & .site-footer__cursor-credit {
+    color: var(--color-text-tertiary);
+  }
+
+  /* Case studies */
+  & .case-study-scroll-progress {
+    height: 0.1875rem;
+  }
+
+  & .case-study-scroll-progress__bar {
+    background: var(--kit-accent);
+    box-shadow: none;
+  }
+
+  & .case-study-subnav {
+    box-shadow: none;
+    -webkit-backdrop-filter: var(--kit-header-blur);
+    backdrop-filter: var(--kit-header-blur);
+  }
+
+  & .case-study-subnav a {
+    border-radius: var(--kit-radius-control);
+  }
+
+  & .case-study-subnav a:is(:hover, :focus-visible, :active) {
+    transform: none;
+  }
+
+  & .case-study-subnav a.is-active {
+    background: var(--kit-nav-indicator-bg);
+    color: var(--kit-nav-active-fg);
+    box-shadow: var(--kit-nav-indicator-shadow);
+  }
+
+  & .case-study-header h1 {
+    font-weight: var(--kit-display-weight);
+    letter-spacing: var(--kit-display-tracking);
+    text-shadow: none;
+  }
+
+  & .case-study-company,
+  & .case-study-header--image .case-study-company {
+    border-radius: var(--kit-radius-chip);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  & .case-study-company__logo {
+    border-radius: var(--kit-radius-logo);
+  }
+
+  & .case-study-decision dl > div {
+    border-color: var(--kit-card-border);
+    border-radius: var(--kit-radius-card);
+    background: var(--color-surface);
+    box-shadow: var(--kit-shadow-card);
+  }
+}
+
+/* Photo headers keep light-on-dark nav until the page scrolls. */
+html[data-kit]:not([data-kit="original"]) .case-study-page--image-header:not(.is-scrolled) .site-nav__indicator {
+  background: #fff;
+  box-shadow: none;
+}
+
+html[data-kit]:not([data-kit="original"]) .case-study-page--image-header:not(.is-scrolled) .site-nav__list a.is-active {
+  color: #0a0a0a;
+}
