@@ -6,6 +6,7 @@ import { ThemeToggle } from "./ThemeToggle.jsx";
 const NAV_LINKS = [
   { id: "hero", label: "Home" },
   { id: "work", label: "Work" },
+  { id: "approach", label: "Approach" },
   { id: "about", label: "About" },
   { id: "contact", label: "Contact" },
 ];

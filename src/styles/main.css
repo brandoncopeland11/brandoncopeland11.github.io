@@ -579,6 +579,21 @@ p:last-child {
   }
 }
 
+@media (min-width: 768px) and (max-width: 1023px) {
+  .site-nav__logo-title {
+    display: none;
+  }
+
+  .site-nav__list {
+    flex-wrap: nowrap;
+    gap: 0.25rem;
+  }
+
+  .site-nav__list a {
+    padding-inline: 0.75rem;
+  }
+}
+
 .site-nav__actions {
   display: flex;
   align-items: center;
@@ -1584,8 +1599,14 @@ a.work-card:is(:focus-visible, :active) {
 
 @media (min-width: 768px) {
   .approach-list {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1rem;
+  }
+}
+
+@media (min-width: 1200px) {
+  .approach-list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
 

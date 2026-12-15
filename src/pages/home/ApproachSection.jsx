@@ -12,7 +12,12 @@ const PRINCIPLES = [
   {
     icon: "dashboard_customize",
     title: "Design the system",
-    body: "I design the system as a whole, not just individual screens, so every product feels consistent.",
+    body: "I design the system as a whole, not just individual screens, so every page feels consistent.",
+  },
+  {
+    icon: "groups",
+    title: "Collaboration is key",
+    body: "I work closely with my team to understand what we're building and where the limits are, keeping everyone aligned along the way.",
   },
 ];
 
