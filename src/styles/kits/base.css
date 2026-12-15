@@ -95,7 +95,7 @@ html[data-kit]:not([data-kit="original"]) {
   /* "Get to know me": a plain primary button instead of the spinning rainbow ring */
   & .hero-actions__primary.hero-story-cta {
     gap: 0.5rem;
-    padding: 0 var(--kit-control-pad) 0 0.375rem;
+    padding: 0 0.375rem;
     border: 1px solid var(--kit-primary-bg);
     background: var(--kit-primary-bg);
     color: var(--kit-primary-fg);
