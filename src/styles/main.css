@@ -758,23 +758,13 @@ main {
   pointer-events: none;
 }
 
-/* Blue graph paper with blue and indigo tints in opposite corners. Shared with the story. */
+/* Fine blue grid. Shared with the story. */
 .hero-bg,
 .story__bg {
-  --grid-line: color-mix(in srgb, var(--accent) calc(var(--bg-tint) * 0.6), transparent);
+  --grid-line: color-mix(in srgb, var(--accent) calc(var(--bg-tint) * 0.28), transparent);
   background:
-    linear-gradient(to right, var(--grid-line) 1px, transparent 1px) 0 0 / 40px 40px,
-    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px) 0 0 / 40px 40px,
-    radial-gradient(
-      ellipse 55% 60% at 0% 0%,
-      color-mix(in srgb, var(--accent) calc(var(--bg-tint) * 0.7), transparent),
-      transparent 70%
-    ),
-    radial-gradient(
-      ellipse 50% 55% at 100% 100%,
-      color-mix(in srgb, #5e5ce6 calc(var(--bg-tint) * 0.7), transparent),
-      transparent 70%
-    );
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px) 0 0 / 20px 20px,
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px) 0 0 / 20px 20px;
 }
 
 .hero-bg {
@@ -811,6 +801,15 @@ main {
     display: block;
     white-space: nowrap;
   }
+}
+
+.hero-eyebrow {
+  display: block;
+  margin-bottom: 0.6em;
+  font-size: max(1.125rem, 0.34em);
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--color-muted);
 }
 
 .hero-emoji {
@@ -860,6 +859,37 @@ html.is-hero-intro-pending:not(.is-hero-intro-revealed) .hero-emoji {
   100% {
     transform: scale(1) rotate(0deg);
   }
+}
+
+/* Rotating word: each word slides up into place while the slot eases to its width. */
+.hero-rotator {
+  display: inline-grid;
+  justify-items: start;
+  vertical-align: bottom;
+  margin-block: -0.12em;
+  padding-block: 0.12em;
+  overflow: hidden;
+  color: var(--accent);
+  white-space: nowrap;
+  transition: width 0.5s var(--ease);
+}
+
+.hero-rotator__word {
+  grid-area: 1 / 1;
+  opacity: 0;
+  transform: translateY(100%);
+  transition:
+    transform 0.5s var(--ease),
+    opacity 0.4s var(--ease);
+}
+
+.hero-rotator__word.is-active {
+  opacity: 1;
+  transform: none;
+}
+
+.hero-rotator__word.is-leaving {
+  transform: translateY(-100%);
 }
 
 .hero-actions {
