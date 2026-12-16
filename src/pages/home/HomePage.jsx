@@ -6,6 +6,7 @@ import { useScrollReveal } from "../../hooks/useScrollReveal.js";
 import { AboutSection } from "./AboutSection.jsx";
 import { ApproachSection } from "./ApproachSection.jsx";
 import { Hero } from "./Hero.jsx";
+import { MediumSection } from "./MediumSection.jsx";
 import { WorkSection } from "./WorkSection.jsx";
 
 export function HomePage() {
@@ -24,6 +25,7 @@ export function HomePage() {
           <WorkSection />
         </div>
         <ApproachSection />
+        <MediumSection />
         <AboutSection />
       </main>
       <SiteFooter />
