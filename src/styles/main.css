@@ -702,6 +702,24 @@ main {
   line-height: 1.5;
 }
 
+@media (min-width: 1024px) {
+  .section-header--split {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: end;
+    gap: 4rem;
+    margin-bottom: 3rem;
+  }
+
+  .section-header--split h2 {
+    margin: 0;
+  }
+
+  .section-header--split p {
+    justify-self: end;
+  }
+}
+
 .lead {
   font-size: 1.5rem;
   max-width: 52ch;
@@ -1740,6 +1758,7 @@ a.work-card:is(:focus-visible, :active) {
 .about-prose p {
   margin: 0 0 1rem;
   max-width: none;
+  color: var(--color-muted);
 }
 
 .about-prose p:last-of-type {
@@ -1892,39 +1911,47 @@ a.work-card:is(:focus-visible, :active) {
   }
 }
 
-.approach-list {
+.approach-bento {
   display: grid;
-  gap: 0.75rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
 }
 
-@media (min-width: 768px) {
-  .approach-list {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1rem;
-  }
+.approach-bento__principles {
+  display: contents;
 }
 
-@media (min-width: 1200px) {
-  .approach-list {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-}
-
-.approach-card {
+.approach-bento__tile {
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
-  padding: 1.375rem;
-  border: 1px solid var(--card-border);
+  padding: 1.5rem;
   border-radius: var(--radius-card);
   background: var(--color-surface);
   box-shadow: var(--shadow-card);
 }
 
-.approach-card__icon {
+.approach-bento__tile h3 {
+  font-size: 1.25rem;
+  line-height: 1.25;
+}
+
+.approach-bento__tile p {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.approach-bento__tile--ai {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: 2.5rem;
+  padding: 2.25rem;
+}
+
+.approach-bento__icon {
   display: grid;
   place-items: center;
   width: 2.75rem;
@@ -1937,17 +1964,83 @@ a.work-card:is(:focus-visible, :active) {
   font-variation-settings: "FILL" 1;
 }
 
-.approach-card__title {
-  margin: 0;
-  font-size: 1.25rem;
-  line-height: 1.25;
+.approach-bento__tile--ai h3 {
+  margin-block: 0.5rem;
+  font-size: 1.75rem;
 }
 
-.approach-card__body {
+.approach-bento__ai-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem 2rem;
   margin: 0;
-  color: var(--color-muted);
-  font-size: 1rem;
-  line-height: 1.5;
+  padding: 0;
+  list-style: none;
+}
+
+.approach-bento__ai-list li {
+  display: flex;
+  gap: 0.875rem;
+}
+
+.approach-bento__ai-list h4 {
+  margin-bottom: 0.25rem;
+  font-size: 1.0625rem;
+  line-height: 1.3;
+}
+
+.approach-bento__ai-list p {
+  font-size: 0.9375rem;
+}
+
+.approach-bento__ai-icon {
+  color: var(--accent);
+  font-size: 1.375rem;
+}
+
+@media (max-width: 1199px) {
+  .approach-bento {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1023px) {
+  .approach-bento__tile--ai {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+  }
+}
+
+@media (max-width: 767px) {
+  .approach-bento,
+  .approach-bento__ai-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .approach-bento__principles {
+    display: flex;
+    gap: 1rem;
+    margin-inline: calc(-1 * var(--container-pad));
+    padding: 0.25rem var(--container-pad) 1rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--container-pad);
+    scrollbar-width: none;
+  }
+
+  .approach-bento__principles::-webkit-scrollbar {
+    display: none;
+  }
+
+  .approach-bento__principles .approach-bento__tile {
+    flex: 0 0 84%;
+    scroll-snap-align: start;
+  }
+
+  .approach-bento__tile--ai {
+    padding: 1.5rem;
+  }
 }
 
 .about-tools__heading {
@@ -2254,15 +2347,17 @@ a.work-card:is(:focus-visible, :active) {
 }
 
 .site-footer__cursor-credit {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
+  max-width: 62ch;
   color: var(--color-text-tertiary);
   font-weight: 500;
+  text-align: right;
+  text-wrap: balance;
   transition: color 0.3s var(--ease);
 }
 
 .site-footer__cursor-credit span {
+  display: inline-block;
+  margin-right: 0.25rem;
   transition: transform 0.3s var(--ease);
 }
 
@@ -2294,6 +2389,10 @@ a.work-card:is(:focus-visible, :active) {
   .site-footer__meta {
     align-items: flex-start;
     flex-direction: column;
+  }
+
+  .site-footer__cursor-credit {
+    text-align: left;
   }
 }
 

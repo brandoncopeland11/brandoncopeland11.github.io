@@ -1,24 +1,48 @@
-import { approachIntro, approachPrinciples } from "../../data/approach.js";
+import { aiIntro, aiPractices, approachIntro, approachPrinciples } from "../../data/approach.js";
 
 export function ApproachSection() {
   return (
     <section id="approach" className="section section--approach" aria-labelledby="approach-heading">
       <div className="container">
-        <header className="section-header">
-          <h2 id="approach-heading">Approach</h2>
+        <header className="section-header section-header--split">
+          <h2 id="approach-heading">How I approach design</h2>
           <p>{approachIntro}</p>
         </header>
-        <ul className="approach-list">
-          {approachPrinciples.map((principle) => (
-            <li key={principle.title} className="approach-card">
-              <span className="material-symbols-rounded approach-card__icon" aria-hidden="true">
-                {principle.icon}
+        <div className="approach-bento">
+          <div className="approach-bento__principles">
+            {approachPrinciples.map((principle) => (
+              <article key={principle.title} className="approach-bento__tile">
+                <span className="material-symbols-rounded approach-bento__icon" aria-hidden="true">
+                  {principle.icon}
+                </span>
+                <h3>{principle.title}</h3>
+                <p>{principle.body}</p>
+              </article>
+            ))}
+          </div>
+          <article className="approach-bento__tile approach-bento__tile--ai" aria-labelledby="ai-heading">
+            <div>
+              <span className="material-symbols-rounded approach-bento__icon" aria-hidden="true">
+                auto_awesome
               </span>
-              <h3 className="approach-card__title">{principle.title}</h3>
-              <p className="approach-card__body">{principle.body}</p>
-            </li>
-          ))}
-        </ul>
+              <h3 id="ai-heading">How I work with AI</h3>
+              <p>{aiIntro}</p>
+            </div>
+            <ul className="approach-bento__ai-list">
+              {aiPractices.map((item) => (
+                <li key={item.title}>
+                  <span className="material-symbols-rounded approach-bento__ai-icon" aria-hidden="true">
+                    {item.icon}
+                  </span>
+                  <div>
+                    <h4>{item.title}</h4>
+                    <p>{item.body}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </article>
+        </div>
       </div>
     </section>
   );

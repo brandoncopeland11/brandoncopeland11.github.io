@@ -31,7 +31,7 @@ function FooterMeta() {
     <div className="site-footer__meta">
       <p>© {new Date().getFullYear()} Brandon Copeland. All rights reserved.</p>
       <p className="site-footer__cursor-credit">
-        <span aria-hidden="true">👾</span> Designed and built using Cursor
+        <span aria-hidden="true">👾</span> Built using Figma, Cursor, Claude and too much coffee
       </p>
     </div>
   );
