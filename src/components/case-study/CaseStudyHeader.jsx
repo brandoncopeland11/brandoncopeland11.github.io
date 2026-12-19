@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { ResumeLink } from "../layout/ResumeLink.jsx";
 import { SiteLogo } from "../layout/SiteLogo.jsx";
 import { ThemeToggle } from "../layout/ThemeToggle.jsx";
 import { getNextProject } from "./NextProject.jsx";
@@ -39,6 +40,7 @@ export function CaseStudyHeader() {
               </span>
             </a>
           )}
+          <ResumeLink className="site-nav__resume-quick" />
           <ThemeToggle />
         </div>
       </nav>

@@ -1,47 +1,47 @@
 /** Shared by the home Approach section and the story "Approach" slide. */
 export const approachIntro =
-  "The strategy I hold myself to on every project, and what it gives a product team.";
+  "I start with understanding the problem, test what matters, and ship solutions that balance user and business goals.";
 
 export const approachPrinciples = [
   {
-    icon: "insights",
-    title: "Product strategy",
-    body: "I connect user research, product data and business goals to recommend what is worth testing. Prioritizing what generates the most value and learning to guide team decision-making.",
+    icon: "travel_explore",
+    title: "Find the real problem",
+    body: "Every project starts with research, so the team knows what to solve before we design.",
   },
   {
-    icon: "travel_explore",
-    title: "Discovery & research",
-    body: "Every product or feature I build starts with research and understanding the problem space. Uncovering key areas of focus to start to make informed design decisions.",
+    icon: "insights",
+    title: "Decide what is worth testing",
+    body: "I connect research, product data and business goals, then recommend the smallest test that can create value or learning.",
   },
   {
     icon: "groups",
-    title: "Product design & UX",
-    body: "Design starts with understanding what needs to be solved and working closely with product and engineering teams to maintain alignment. The goal is always to turn complex problems into simple, usable experiences.",
+    title: "Design with product and engineering",
+    body: "I turn complex problems into simple experiences, and keep the team aligned while the work takes shape.",
   },
   {
     icon: "dashboard_customize",
-    title: "Systems thinking",
-    body: "A product is not just a collection of individual screens. Understanding how the pieces come together shows what repeats, connects, and what remains unique to create a cohesive experience.",
+    title: "Design the system, not just the screen",
+    body: "I look at how screens and flows connect, so the product feels consistent and the unique parts stay intentional.",
   },
 ];
 
-export const aiIntro = "A few of the ways AI shows up in my everyday work.";
+export const aiIntro = "I use AI to explore faster. I still own every decision that ships.";
 
 export const aiPractices = [
   {
     icon: "menu_book",
     title: "Giving AI the right context",
-    body: "Every project starts with the right context: product requirements, design system rules and component guidelines, so AI works within our product instead of guessing.",
+    body: "Every project starts with product requirements, design system rules and component guidelines, so AI works inside the product instead of guessing.",
   },
   {
     icon: "touch_app",
     title: "Prototyping in real code",
-    body: "I take ideation from Figma to working prototypes, so users and my team can react to real interactions on how the experience works.",
+    body: "I take ideas from Figma into working prototypes, so users and the team can react to how the experience actually behaves.",
   },
   {
     icon: "forum",
     title: "Faster research synthesis",
-    body: "AI helps me organize user interviews, product feedback and large sets of qual/quant data to surface themes and key takeaways in a way the team can discuss.",
+    body: "AI helps me organize interviews, product feedback and large sets of research data so the team can discuss the themes that matter.",
   },
   {
     icon: "alt_route",

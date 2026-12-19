@@ -213,7 +213,6 @@ html.is-leaving .site-footer {
 .site-footer__meta,
 .case-study-header,
 .case-study-company,
-.case-study-breadcrumb,
 .case-study-company-intro,
 .case-study-company-intro__logo-wrap,
 .case-study-copy p,
@@ -492,7 +491,7 @@ p:last-child {
 
 @media (min-width: 1024px) {
   .site-nav__menu {
-    padding-right: 0.25rem;
+    padding-right: 0.75rem;
   }
 }
 
@@ -588,6 +587,39 @@ p:last-child {
   gap: 0.5rem;
 }
 
+.site-nav__resume-quick {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  height: 2.5rem;
+  padding-inline: 0.85rem;
+  border-radius: var(--radius-control);
+  background: var(--primary-bg);
+  color: var(--primary-fg);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.site-nav__resume-quick .material-symbols-outlined {
+  font-size: 1.125rem;
+  line-height: 1;
+}
+
+.site-nav__resume-quick:hover,
+.site-nav__resume-quick:focus-visible {
+  background: var(--primary-hover);
+  color: var(--primary-fg);
+}
+
+.site-nav__resume-quick:focus-visible {
+  outline: 0.1875rem solid var(--color-focus);
+  outline-offset: 0.0625rem;
+}
+
 .theme-button {
   display: grid;
   place-items: center;
@@ -621,18 +653,33 @@ p:last-child {
 
 @media (min-width: 1024px) {
   .site-nav__actions {
-    margin-left: 0.5rem;
+    margin-left: 0.75rem;
+    gap: 1rem;
   }
 
   .theme-button {
     width: 2.25rem;
     height: 2.25rem;
-    background: var(--nav-track-bg);
+    background: transparent;
+  }
+
+  .site-nav__resume-quick {
+    display: inline-flex;
+    height: 2.25rem;
   }
 
   .theme-button:hover {
     background: color-mix(in srgb, var(--nav-track-bg), var(--color-text) 10%);
     opacity: 1;
+  }
+
+  .case-study-page .site-nav__actions {
+    gap: 0.5rem;
+  }
+
+  .case-study-page .site-nav__resume-quick,
+  .case-study-page .theme-button {
+    margin-left: 0.5rem;
   }
 }
 
@@ -2018,6 +2065,10 @@ a.work-card:is(:focus-visible, :active) {
   font-size: 1.375rem;
 }
 
+.approach-bento__ai-own {
+  grid-column: 1 / -1;
+}
+
 @media (max-width: 1199px) {
   .approach-bento {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2593,6 +2644,12 @@ a.work-card:is(:focus-visible, :active) {
   background: var(--nav-track-bg);
 }
 
+@media (min-width: 1024px) {
+  .case-study-page .theme-button {
+    background: transparent;
+  }
+}
+
 .case-study-nav__short {
   display: none;
 }
@@ -2611,7 +2668,7 @@ a.work-card:is(:focus-visible, :active) {
   }
 }
 
-.case-study-page--image-header:not(.is-scrolled) :is(.case-study-nav__link, .theme-button) {
+.case-study-page--image-header:not(.is-scrolled) :is(.case-study-nav__link, .theme-button, .site-nav__resume-quick) {
   -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
 }
@@ -2628,6 +2685,21 @@ a.work-card:is(:focus-visible, :active) {
 
 .case-study-page--image-header:not(.is-scrolled) .theme-button {
   background: rgb(255 255 255 / 0.18);
+}
+
+@media (min-width: 1024px) {
+  .case-study-page--image-header:not(.is-scrolled) .theme-button {
+    background: transparent;
+  }
+
+  .case-study-page--image-header:not(.is-scrolled) .theme-button:hover {
+    background: rgb(255 255 255 / 0.18);
+  }
+}
+
+.case-study-page--image-header:not(.is-scrolled) .site-nav__resume-quick {
+  background: var(--primary-bg);
+  color: var(--primary-fg);
 }
 
 .case-study-page--image-header:not(.is-scrolled) .site-nav__logo {
@@ -4222,11 +4294,6 @@ html[data-theme="dark"] .case-study-page--project-one .case-study-production-car
   background-image: url("/case-studies/project-four/thumbnail-default.webp");
 }
 
-.case-study-header--image .case-study-breadcrumb,
-.case-study-header--image .case-study-breadcrumb a {
-  color: #ffffffcc;
-}
-
 .case-study-header--image h1 {
   color: #fff;
 }
@@ -4238,8 +4305,8 @@ html[data-theme="dark"] .case-study-page--project-one .case-study-production-car
 }
 
 .case-study-header h1 {
-  margin: 2rem 0 0;
-  max-width: 12ch;
+  margin: 0;
+  max-width: 18ch;
   font-size: clamp(3rem, 8vw, 7rem);
   font-weight: var(--display-weight);
   line-height: 0.95;
@@ -4269,21 +4336,6 @@ html[data-theme="dark"] .case-study-page--project-one .case-study-production-car
 
 .case-study-company strong {
   color: var(--color-text);
-  font-weight: 500;
-}
-
-.case-study-breadcrumb {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem;
-  color: var(--color-text-tertiary);
-  font-size: 0.9375rem;
-}
-
-.case-study-breadcrumb a {
-  font-size: inherit;
-  color: inherit;
   font-weight: 500;
 }
 
@@ -5871,7 +5923,6 @@ html[data-theme="dark"] .case-study-goal-card--relevance {
 .site-footer__meta,
 .case-study-header,
 .case-study-company,
-.case-study-breadcrumb,
 .case-study-company-intro,
 .case-study-company-intro__logo-wrap,
 .case-study-copy p,

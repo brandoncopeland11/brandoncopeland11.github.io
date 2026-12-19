@@ -3,20 +3,16 @@ import { DecisionCarousel } from "../../components/case-study/DecisionCarousel.j
 import { LazyVideo } from "../../components/case-study/LazyVideo.jsx";
 import { NextProject } from "../../components/case-study/NextProject.jsx";
 import { ZoomableImage } from "../../components/case-study/ZoomableImage.jsx";
+import { projects } from "../../data/projects.js";
+
+const project = projects.find((item) => item.href === "/case-studies/add-to-list-ux/");
 
 export function AddToListContent() {
   return (
     <article className="case-study">
       <header className="case-study-header case-study-header--image case-study-header--project-two">
         <div className="container">
-          <nav className="case-study-breadcrumb" aria-label="Breadcrumb">
-            <a href="/">Home</a>{" "}
-            <span aria-hidden="true">→</span>{" "}
-            <a href="/#work">Work</a>{" "}
-            <span aria-hidden="true">→</span>{" "}
-            <span>Unified add to list across the app</span>
-          </nav>
-          <h1>Unified add to list across the app</h1>
+          <h1>{project.title}</h1>
           <div className="case-study-company">
             <span>Completed while at</span>{" "}
             <img

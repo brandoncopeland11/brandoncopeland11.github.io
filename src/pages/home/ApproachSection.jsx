@@ -1,5 +1,8 @@
 import { aiIntro, aiPractices, approachIntro, approachPrinciples } from "../../data/approach.js";
 
+const owningPractice = aiPractices.find((item) => item.title === "Owning the output");
+const supportingPractices = aiPractices.filter((item) => item.title !== "Owning the output");
+
 export function ApproachSection() {
   return (
     <section id="approach" className="section section--approach" aria-labelledby="approach-heading">
@@ -29,7 +32,7 @@ export function ApproachSection() {
               <p>{aiIntro}</p>
             </div>
             <ul className="approach-bento__ai-list">
-              {aiPractices.map((item) => (
+              {supportingPractices.map((item) => (
                 <li key={item.title}>
                   <span className="material-symbols-rounded approach-bento__ai-icon" aria-hidden="true">
                     {item.icon}
@@ -40,6 +43,17 @@ export function ApproachSection() {
                   </div>
                 </li>
               ))}
+              {owningPractice && (
+                <li className="approach-bento__ai-own">
+                  <span className="material-symbols-rounded approach-bento__ai-icon" aria-hidden="true">
+                    {owningPractice.icon}
+                  </span>
+                  <div>
+                    <h4>{owningPractice.title}</h4>
+                    <p>{owningPractice.body}</p>
+                  </div>
+                </li>
+              )}
             </ul>
           </article>
         </div>

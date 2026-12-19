@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { profile } from "../../data/profile.js";
 import { useMediaQuery } from "../../hooks/useMediaQuery.js";
+import { ResumeLink } from "./ResumeLink.jsx";
 import { SiteLogo } from "./SiteLogo.jsx";
 import { ThemeToggle } from "./ThemeToggle.jsx";
 
@@ -234,8 +235,7 @@ export function SiteHeader({ isHome = false }) {
             <a
               className="hero-actions__secondary site-nav__resume"
               href={profile.resumeUrl}
-              target="_blank"
-              rel="noopener noreferrer"
+              download="Brandon Copeland - Resume.pdf"
               onClick={() => setIsOpen(false)}
             >
               <span className="material-symbols-outlined" aria-hidden="true">
@@ -246,6 +246,7 @@ export function SiteHeader({ isHome = false }) {
           </div>
         </div>
         <div className="site-nav__actions">
+          <ResumeLink className="site-nav__resume-quick" />
           <ThemeToggle />
           <button
             className="nav-toggle"
