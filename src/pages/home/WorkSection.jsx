@@ -138,7 +138,10 @@ export function WorkSection() {
           <div className="work-view">
             <ul className="work-masonry" id="work-masonry" aria-label="Case studies">
               {orderedProjects.map((project) => (
-                <li key={project.title} className="work-masonry__item">
+                <li
+                  key={project.title}
+                  className={`work-masonry__item${project.featured ? " work-masonry__item--featured" : ""}`}
+                >
                   <WorkCard project={project} />
                 </li>
               ))}
@@ -160,7 +163,7 @@ export function WorkSection() {
               loading="lazy"
               decoding="async"
             />
-            <span>See more design samples</span>
+            <span>See more of my work</span>
             <span className="design-samples-link__arrow" aria-hidden="true">
               →
             </span>
