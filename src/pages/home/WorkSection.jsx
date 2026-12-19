@@ -1,5 +1,10 @@
 import { Fragment } from "react";
 import { projects } from "../../data/projects.js";
+
+const orderedProjects = [...projects].sort(
+  (a, b) => Number(Boolean(b.featured)) - Number(Boolean(a.featured))
+);
+
 function WorkCardMedia({ project }) {
   const imageAlt = project.imageAlt || project.title;
   const positionClass = project.imagePosition ? ` work-card__image--${project.imagePosition}` : "";
@@ -132,7 +137,7 @@ export function WorkSection() {
         <div className="work-stack">
           <div className="work-view">
             <ul className="work-masonry" id="work-masonry" aria-label="Case studies">
-              {projects.map((project) => (
+              {orderedProjects.map((project) => (
                 <li key={project.title} className="work-masonry__item">
                   <WorkCard project={project} />
                 </li>
