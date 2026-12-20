@@ -1,4 +1,5 @@
 import { aiIntro, aiPractices, approachIntro, approachPrinciples } from "../../data/approach.js";
+import { DesignFlight } from "./DesignFlight.jsx";
 
 const owningPractice = aiPractices.find((item) => item.title === "Owning the output");
 const supportingPractices = aiPractices.filter((item) => item.title !== "Owning the output");
@@ -23,6 +24,7 @@ export function ApproachSection() {
               </article>
             ))}
           </div>
+          <DesignFlight />
           <article className="approach-bento__tile approach-bento__tile--ai" aria-labelledby="ai-heading">
             <div>
               <span className="material-symbols-rounded approach-bento__icon" aria-hidden="true">

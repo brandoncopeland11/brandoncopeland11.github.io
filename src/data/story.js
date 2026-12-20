@@ -1,5 +1,5 @@
 import profilePhoto from "../assets/profilepic.jpeg";
-import { approachIntro, approachPrinciples } from "./approach.js";
+import { approachPrinciples } from "./approach.js";
 const collectionAdsCompare = "/case-studies/project-one/Legacy vs Collection Ad.png";
 const collectionAdsSolution = "/case-studies/project-one/Solution.png";
 const collectionAdsHover = "/case-studies/project-one/thumbnail-hover.png";
@@ -54,7 +54,7 @@ export const storySlides = [
     chapter: "Approach",
     duration: 12,
     kicker: "Approach",
-    title: approachIntro,
+    title: "Understand the problem, test what matters, then ship.",
     pillars: approachPrinciples,
   },
   {

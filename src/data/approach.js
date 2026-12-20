@@ -6,7 +6,7 @@ export const approachPrinciples = [
   {
     icon: "travel_explore",
     title: "Find the real problem",
-    body: "Every project starts with research, so the team knows what to solve before we design.",
+    body: "I clarify the problem first, so the team knows what to solve before we begin the design process.",
   },
   {
     icon: "insights",
