@@ -12,6 +12,11 @@ const getSectionHeadings = () =>
     (heading) => !heading.closest(".case-study-disclaimer")
   );
 
+const isSubnavHeading = (heading) => heading.dataset.subnav !== "false";
+
+const getSubnavLabel = (heading) =>
+  heading.dataset.subnavLabel?.trim() || heading.textContent.trim();
+
 const useScrollProgress = (progressRef) => {
   useEffect(() => {
     const update = () => {
@@ -42,8 +47,9 @@ const useSectionSubnav = () => {
 
   useEffect(() => {
     const headings = getSectionHeadings();
+    const navHeadings = headings.filter(isSubnavHeading);
     const header = document.querySelector(".case-study-header");
-    setSections(headings.map((heading) => ({ id: heading.id, label: heading.textContent.trim() })));
+    setSections(navHeadings.map((heading) => ({ id: heading.id, label: getSubnavLabel(heading) })));
     if (!headings.length || !header) return;
 
     const update = () => {
@@ -57,7 +63,9 @@ const useSectionSubnav = () => {
         .slice()
         .reverse()
         .find((heading) => heading.getBoundingClientRect().top <= SUBNAV_ACTIVE_OFFSET_PX);
-      setActiveId((active ?? headings[0]).id);
+      const activeIndex = headings.indexOf(active ?? headings[0]);
+      const activeNav = headings.slice(0, activeIndex + 1).reverse().find(isSubnavHeading);
+      setActiveId(activeNav?.id ?? null);
     };
 
     update();

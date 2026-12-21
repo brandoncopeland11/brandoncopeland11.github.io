@@ -32,7 +32,7 @@ Every push to `main` builds the site and deploys `dist/` to GitHub Pages through
 | Path | Purpose |
 |------|---------|
 | `index.html` | Home page: hero, work, about (experience, skills, tools), and contact |
-| `case-studies/<slug>/index.html` | Case study pages: `collection-ads`, `add-to-list-ux`, `flyer-swiping` |
+| `case-studies/<slug>/index.html` | Case study pages: `collection-ads`, `add-to-list-ux`, `flyer-swiping`, `efficient-score-submission` |
 | `case-studies/project-*/` | Images and video for each case study |
 | `src/main.js` | Home page behaviour: work cards, experience cards, nav, theme |
 | `src/story.js`, `src/storyMusic.js` | "Get to know me" story overlay and its background music |

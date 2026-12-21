@@ -5,6 +5,24 @@ const orderedProjects = [...projects].sort(
   (a, b) => Number(Boolean(b.featured)) - Number(Boolean(a.featured))
 );
 
+/**
+ * Asymmetric masonry for non-featured cards.
+ * Always ends with a 3-up bottom row when there are at least 3 cards;
+ * leftovers above use large/narrow (or full if only one).
+ */
+function getNonFeaturedSizes(count) {
+  if (count <= 0) return [];
+  if (count === 1) return ["full"];
+  if (count === 2) return ["md", "md"];
+  if (count === 3) return ["third", "third", "third"];
+
+  const aboveCount = count - 3;
+  const above =
+    aboveCount === 1 ? ["full"] : aboveCount === 2 ? ["md", "md"] : ["md", "md", "full"].slice(0, aboveCount);
+
+  return [...above, "third", "third", "third"];
+}
+
 function WorkCardMedia({ project }) {
   const imageAlt = project.imageAlt || project.title;
   const positionClass = project.imagePosition ? ` work-card__image--${project.imagePosition}` : "";
@@ -63,41 +81,50 @@ function WorkCard({ project }) {
     <CardTag className={`work-card${isClickable ? "" : " work-card--disabled"}`} {...linkProps}>
       <div className="work-card__media">
         <WorkCardMedia project={project} />
-        {project.featured && (
-          <span className="work-card__badge">Featured</span>
-        )}
+        {project.featured && <span className="work-card__badge">Featured</span>}
       </div>
       <div className="work-card__body">
-        {project.logo && (
-          <img
-            className={`work-card__logo${project.logoClass ? ` ${project.logoClass}` : ""}`}
-            src={project.logo}
-            alt=""
-            width="28"
-            height="28"
-            loading="lazy"
-            decoding="async"
-          />
-        )}
         <div className="work-card__copy">
-          <h3 className="work-card__title">
-            {project.title}
+          <div className="work-card__outcome-head">
+            {project.logo && (
+              <img
+                className={`work-card__logo${project.logoClass ? ` ${project.logoClass}` : ""}`}
+                src={project.logo}
+                alt=""
+                width="28"
+                height="28"
+                loading="lazy"
+                decoding="async"
+              />
+            )}
+            {tags.length > 0 && (
+              <p className="work-card__meta">
+                {tags.map((tag, index) => (
+                  <Fragment key={tag}>
+                    {index > 0 && (
+                      <span className="work-card__meta-sep" aria-hidden="true">
+                        ·
+                      </span>
+                    )}
+                    <span>{tag}</span>
+                  </Fragment>
+                ))}
+              </p>
+            )}
+          </div>
+          <h3
+            className={`work-card__title${project.cardTitleLines ? " work-card__title--split" : ""}`}
+          >
+            {project.cardTitleLines
+              ? project.cardTitleLines.map((line, index) => (
+                  <Fragment key={line}>
+                    {index > 0 && " "}
+                    <span className="work-card__title-line">{line}</span>
+                  </Fragment>
+                ))
+              : project.title}
             {project.openInNewTab && <span className="sr-only">(opens in a new tab)</span>}
           </h3>
-          {tags.length > 0 && (
-            <p className="work-card__meta">
-              {tags.map((tag, index) => (
-                <Fragment key={tag}>
-                  {index > 0 && (
-                    <span className="work-card__meta-sep" aria-hidden="true">
-                      ·
-                    </span>
-                  )}
-                  <span>{tag}</span>
-                </Fragment>
-              ))}
-            </p>
-          )}
           {project.description && <p className="work-card__description">{project.description}</p>}
           {isClickable && (
             <span className="work-card__cta">
@@ -127,6 +154,21 @@ function WorkCard({ project }) {
 }
 
 export function WorkSection() {
+  const nonFeaturedSizes = getNonFeaturedSizes(
+    orderedProjects.filter((project) => !project.featured).length
+  );
+
+  const masonryItems = orderedProjects.map((project, index) => {
+    const nonFeaturedIndex = orderedProjects
+      .slice(0, index)
+      .filter((item) => !item.featured).length;
+
+    return {
+      project,
+      size: project.featured ? "featured" : nonFeaturedSizes[nonFeaturedIndex] || "lg",
+    };
+  });
+
   return (
     <section id="work" className="section section--work" aria-labelledby="work-heading">
       <div className="container">
@@ -137,10 +179,10 @@ export function WorkSection() {
         <div className="work-stack">
           <div className="work-view">
             <ul className="work-masonry" id="work-masonry" aria-label="Case studies">
-              {orderedProjects.map((project) => (
+              {masonryItems.map(({ project, size }) => (
                 <li
-                  key={project.title}
-                  className={`work-masonry__item${project.featured ? " work-masonry__item--featured" : ""}`}
+                  key={project.id || project.title}
+                  className={`work-masonry__item work-masonry__item--${size}`}
                 >
                   <WorkCard project={project} />
                 </li>

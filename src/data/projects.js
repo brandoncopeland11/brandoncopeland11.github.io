@@ -5,6 +5,7 @@ const addToListHover = "/case-studies/project-two/images/thumbnail-hover.png";
 const scoreSubmissionThumbnail = "/case-studies/project-three/thumbnail-default.webp";
 const flyerSwipingThumbnail = "/case-studies/project-four/thumbnail-default.webp";
 const fusionPlayThumbnail = "/case-studies/project-five/thumbnail-default.webp";
+const exploringLeaguesThumbnail = "/case-studies/project-six/thumbnail-default.png";
 
 const flippLogo = "/assets/logos/flipp.png";
 const innosoftLogo = "/assets/logos/innosoft.png";
@@ -29,6 +30,7 @@ export const projects = [
     focus: "Ads & Monetization",
     description:
       "Static banners earned revenue but only a 0.29% CTR. I designed a video and shoppable carousel format, validated it across 7 research rounds with 84 users, and lifted Search ARPU 71% and Browse CTR 32%.",
+    outcome: "Search ARPU rose 71% and Browse CTR rose 32%.",
     readTime: "7 min read",
     logo: flippLogo,
     href: "/case-studies/collection-ads/",
@@ -46,6 +48,7 @@ export const projects = [
     focus: "Core UX",
     description:
       "57% of monthly users added items to their list, but only 38% ever opened it. I designed consistent add states, feedback that shows where items go, and quantity controls.",
+    outcome: "57% of monthly users added items to their list. 38% ever opened it.",
     readTime: "6 min read",
     logo: flippLogo,
     href: "/case-studies/add-to-list-ux/",
@@ -55,27 +58,30 @@ export const projects = [
     imageAlt: "Flipp add to list UX: search results and flyer add-to-list flows",
   },
   {
-    title: "Reduced score entry friction",
+    title: "Faster live scorekeeping staff can trust",
     company: "Fusion",
     role: "UX Design Lead",
     focus: "Tablet UX",
     description:
-      "A tablet scoring interface for Fusion, designed to make entering game scores faster and simpler.",
+      "Student staff struggled to track scores and trust submissions during live games. I designed a tablet flow that cuts extra steps and helps them feel confident in what they enter.",
+    outcome: "In-game score submission is faster, and staff trust what they submit.",
     logo: innosoftLogo,
-    href: "https://dribbble.com/shots/22528454-Efficient-score-submission",
-    openInNewTab: true,
-    includeInNextProject: false,
+    href: "/case-studies/efficient-score-submission/",
+    headerImage: "/case-studies/project-three/thumbnail-default.webp",
     headerColor: "#2b2233",
+    readTime: "4 min read",
     image: scoreSubmissionThumbnail,
     imageAlt: "Fusion efficient score submission: tablet scoring interface",
   },
   {
     title: "+9% cross-browse adoption with swipe education",
+    cardTitleLines: ["+9% cross-browse adoption", "with swipe education"],
     company: "Flipp",
     role: "Lead Product Designer",
     focus: "Growth & Engagement",
     description:
       "Flyer recommendations hold 71% of session time but hadn't changed in 5 years. I added swipe education, a next-flyer peek, and pagination that lifted cross-browse adoption 9% and cross-browse ad clicks 44% per user.",
+    outcome: "Cross-browse adoption rose 9% and ad clicks rose 44% per user.",
     readTime: "3 min read",
     logo: flippLogo,
     href: "/case-studies/flyer-swiping/",
@@ -85,12 +91,32 @@ export const projects = [
     headerColor: "#1f2b26",
   },
   {
+    id: "exploring-leagues",
+    title: "Simplified finding and joining intramural leagues",
+    company: "Fusion",
+    role: "UX Design Lead",
+    focus: "Discovery & Filtering",
+    description:
+      "Intramural students struggled to find the right teams and activities. I redesigned browse, filters, and registration cues so joining a league takes less hunting.",
+    outcome: "Students can find and join preferred teams and activities more easily.",
+    logo: innosoftLogo,
+    href: "https://dribbble.com/shots/22505598-Exploring-leagues-effectively",
+    openInNewTab: true,
+    includeInNextProject: false,
+    headerColor: "#0b1218",
+    image: exploringLeaguesThumbnail,
+    imageAlt: "Fusion Play exploring leagues: browse activities and registration closing soon",
+    imagePosition: "top",
+  },
+  {
+    id: "fusion-play",
     title: "Launched a 0-to-1 product to 30k+ users",
     company: "Fusion",
     role: "UX Design Lead",
     focus: "0-to-1 Product",
     description:
       "Research and product design for Fusion Play, a new product taken from first concept to launch with more than 30,000 users.",
+    outcome: "A 0-to-1 product launched to more than 30,000 users.",
     logo: innosoftLogo,
     href: "https://dribbble.com/shots/21099716-Case-Study-Fusion-Play-Product-Overview",
     openInNewTab: true,

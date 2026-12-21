@@ -31,6 +31,10 @@ const pages = {
   "collection-ads": resolve(__dirname, "case-studies/collection-ads/index.html"),
   "add-to-list-ux": resolve(__dirname, "case-studies/add-to-list-ux/index.html"),
   "flyer-swiping": resolve(__dirname, "case-studies/flyer-swiping/index.html"),
+  "efficient-score-submission": resolve(
+    __dirname,
+    "case-studies/efficient-score-submission/index.html"
+  ),
 };
 
 export default defineConfig({
