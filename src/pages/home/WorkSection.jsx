@@ -205,10 +205,11 @@ export function WorkSection() {
               loading="lazy"
               decoding="async"
             />
-            <span>See more of my work</span>
+            <span>See more of my work on Dribbble</span>
             <span className="design-samples-link__arrow" aria-hidden="true">
-              →
+              ↗
             </span>
+            <span className="sr-only">(opens in a new tab)</span>
           </a>
         </div>
       </div>

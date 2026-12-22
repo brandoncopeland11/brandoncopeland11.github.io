@@ -1,4 +1,5 @@
 import { resolve } from "path";
+import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
 
@@ -35,11 +36,18 @@ const pages = {
     __dirname,
     "case-studies/efficient-score-submission/index.html"
   ),
+  "exploring-leagues": resolve(__dirname, "case-studies/exploring-leagues/index.html"),
+  "fusion-play": resolve(__dirname, "case-studies/fusion-play/index.html"),
 };
 
 export default defineConfig({
   base: process.env.GITHUB_ACTIONS && repositoryName && !isUserPage ? `/${repositoryName}/` : "/",
-  plugins: [react(), cssBeforeJs()],
+  plugins: [react(), tailwindcss(), cssBeforeJs()],
+  resolve: {
+    alias: {
+      "@": resolve(__dirname, "src"),
+    },
+  },
   server: {
     watch: {
       ignored: [

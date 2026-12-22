@@ -8,14 +8,19 @@ const SUBNAV_ACTIVE_OFFSET_PX = 140;
 const PIN_RELEASE_MS = 4000;
 
 const getSectionHeadings = () =>
-  Array.from(document.querySelectorAll(".case-study-content h2[id]")).filter(
-    (heading) => !heading.closest(".case-study-disclaimer")
-  );
+  Array.from(
+    document.querySelectorAll(".case-study-content :is(h2[id], [data-subnav-item][id])")
+  ).filter((heading) => !heading.closest(".case-study-disclaimer"));
 
 const isSubnavHeading = (heading) => heading.dataset.subnav !== "false";
 
 const getSubnavLabel = (heading) =>
   heading.dataset.subnavLabel?.trim() || heading.textContent.trim();
+
+const revealHashTarget = (target) => {
+  const revealRoot = target.closest(".scroll-reveal");
+  revealRoot?.classList.add("is-revealed", "is-hash-aligned");
+};
 
 const useScrollProgress = (progressRef) => {
   useEffect(() => {
@@ -91,7 +96,10 @@ const usePinnedHashTarget = () => {
     const content = document.querySelector(".case-study-content");
     if (!target || !content || !("ResizeObserver" in window)) return;
 
-    const align = () => target.scrollIntoView({ behavior: "instant", block: "start" });
+    const align = () => {
+      revealHashTarget(target);
+      target.scrollIntoView({ behavior: "instant", block: "start" });
+    };
     const resizeObserver = new ResizeObserver(align);
     const interactions = ["wheel", "touchstart", "keydown", "pointerdown"];
 
@@ -118,11 +126,17 @@ const usePinnedHashTarget = () => {
 
 export function CaseStudyLayout({ children }) {
   const progressRef = useRef(null);
+  const subnavRef = useRef(null);
   const { sections, activeId } = useSectionSubnav();
 
   useScrollProgress(progressRef);
   usePinnedHashTarget();
   useScrollReveal();
+
+  useEffect(() => {
+    const activeLink = subnavRef.current?.querySelector("a.is-active");
+    activeLink?.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+  }, [activeId]);
 
   return (
     <LightboxProvider>
@@ -131,7 +145,17 @@ export function CaseStudyLayout({ children }) {
       </div>
       <CaseStudyHeader />
       {sections.length > 0 && (
-        <nav className="case-study-subnav" aria-label="Case study sections">
+        <nav
+          ref={subnavRef}
+          className="case-study-subnav"
+          aria-label="Case study sections"
+          onPointerDown={(event) => {
+            const link = event.target.closest("a[href^='#']");
+            const targetId = link?.getAttribute("href")?.slice(1);
+            const target = targetId ? document.getElementById(targetId) : null;
+            if (target) revealHashTarget(target);
+          }}
+        >
           {sections.map(({ id, label }) => (
             <a key={id} href={`#${id}`} className={id === activeId ? "is-active" : undefined}>
               {label}

@@ -1,0 +1,89 @@
+"use client";;
+import { motion, useAnimation } from "motion/react";
+import { forwardRef, useCallback, useImperativeHandle, useRef } from "react";
+
+import { cn } from "@/lib/utils";
+
+const MAGNIFIER_VARIANTS = {
+  normal: { x: 0, y: 0 },
+  animate: {
+    x: [0, 0, -2, 0],
+    y: [0, -2, 0, 0],
+  },
+};
+
+const TextSearchIcon = forwardRef(({ onMouseEnter, onMouseLeave, className, size = 28, ...props }, ref) => {
+  const controls = useAnimation();
+  const isControlledRef = useRef(false);
+
+  useImperativeHandle(ref, () => {
+    isControlledRef.current = true;
+
+    return {
+      startAnimation: () => controls.start("animate"),
+      stopAnimation: () => controls.start("normal"),
+    };
+  });
+
+  const handleMouseEnter = useCallback(
+    (e) => {
+      if (isControlledRef.current) {
+        onMouseEnter?.(e);
+      } else {
+        controls.start("animate");
+      }
+    },
+    [controls, onMouseEnter]
+  );
+
+  const handleMouseLeave = useCallback(
+    (e) => {
+      if (isControlledRef.current) {
+        onMouseLeave?.(e);
+      } else {
+        controls.start("normal");
+      }
+    },
+    [controls, onMouseLeave]
+  );
+
+  return (
+    <div
+      className={cn(className)}
+      onMouseEnter={handleMouseEnter}
+      onMouseLeave={handleMouseLeave}
+      {...props}
+    >
+      <svg
+        fill="none"
+        height={size}
+        stroke="currentColor"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeWidth="2"
+        viewBox="0 0 24 24"
+        width={size}
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <path d="M21 5H3" />
+        <path d="M10 12H3" />
+        <path d="M10 19H3" />
+        <motion.g
+          animate={controls}
+          transition={{
+            duration: 1,
+            bounce: 0.3,
+          }}
+          variants={MAGNIFIER_VARIANTS}
+        >
+          <circle cx="17" cy="15" r="3" />
+          <path d="m21 19-1.9-1.9" />
+        </motion.g>
+      </svg>
+    </div>
+  );
+});
+
+TextSearchIcon.displayName = "TextSearchIcon";
+
+export { TextSearchIcon };

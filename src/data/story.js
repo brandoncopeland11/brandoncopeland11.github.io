@@ -16,6 +16,7 @@ const COLLECTION_ADS = "/case-studies/collection-ads/";
 const ADD_TO_LIST = "/case-studies/add-to-list-ux/";
 const FLYER_SWIPING = "/case-studies/flyer-swiping/";
 const SCORE_SUBMISSION = "/case-studies/efficient-score-submission/";
+const FUSION_PLAY = "/case-studies/fusion-play/";
 
 /**
  * "Get to know me in 2 mins" story slides.
@@ -167,9 +168,8 @@ export const storySlides = [
     imageAlt: "Fusion Play product overview.",
     links: [
       {
-        label: "Fusion Play on Dribbble",
-        href: "https://dribbble.com/shots/21099716-Case-Study-Fusion-Play-Product-Overview",
-        external: true,
+        label: "Fusion Play case study",
+        href: FUSION_PLAY,
       },
       {
         label: "See score entry",
