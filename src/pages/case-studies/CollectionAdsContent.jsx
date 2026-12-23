@@ -1,4 +1,4 @@
-import { CollectionAdsPrototype } from "../../components/prototypes/CollectionAdsPrototype.jsx";
+import { InlinePrototype } from "../../components/prototypes/InlinePrototype.jsx";
 import { DecisionCarousel } from "../../components/case-study/DecisionCarousel.jsx";
 import { ExplorationsCarousel } from "../../components/case-study/ExplorationsCarousel.jsx";
 import { NextProject } from "../../components/case-study/NextProject.jsx";
@@ -637,10 +637,7 @@ export function CollectionAdsContent() {
               </figcaption>
             </figure>
           </div>
-          <figure className="case-study-visual case-study-visual--prototype">
-            <CollectionAdsPrototype />
-            <figcaption>Try it yourself!</figcaption>
-          </figure>
+          <InlinePrototype />
         </section>
         <div className="case-study-image-grid" aria-label="Design visuals">
           <figure className="case-study-visual case-study-visual--inline">

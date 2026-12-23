@@ -4009,8 +4009,7 @@ html[data-theme="dark"] .case-study-page--project-one .case-study-production-car
 .add-to-list-nav {
   flex-shrink: 0;
   padding: 2rem 1rem 0.75rem;
-  background: rgba(255, 255, 255, 0.75);
-  backdrop-filter: blur(25px);
+  background: #fcfcfd;
   border-bottom: 0.333px solid rgba(0, 0, 0, 0.3);
 }
 

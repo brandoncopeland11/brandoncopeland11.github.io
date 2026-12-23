@@ -228,36 +228,6 @@ export function FusionPlayContent() {
           ))}
         </div>
         <div className="case-study-copy case-study-dribbble-links">
-          <p>Check out each prototype below...</p>
-          <ul className="case-study-list">
-            <li>
-              <a
-                href="https://xd.adobe.com/view/e6b3bd03-3d71-416d-9b39-6b49d3a46858-b3e0/screen/4fdc619c-864a-4c13-a7d1-eb4a40d0af9d"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <strong>View Admin CMS Prototype</strong>
-              </a>
-            </li>
-            <li>
-              <a
-                href="https://xd.adobe.com/view/e6b3bd03-3d71-416d-9b39-6b49d3a46858-b3e0/screen/1b2ea36a-6642-4dae-9b9f-f2f2250629f4"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <strong>View Staff App Prototype</strong>
-              </a>
-            </li>
-            <li>
-              <a
-                href="https://xd.adobe.com/view/e6b3bd03-3d71-416d-9b39-6b49d3a46858-b3e0/screen/64a99a22-f2a1-48ec-a3f9-9ba8a57fc394?fullscreen"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <strong>View Player App Prototype</strong>
-              </a>
-            </li>
-          </ul>
           <p>Visit Fusion to learn more about Fusion Play!</p>
           <p>
             <a href="https://www.fusionfamily.com/fusionplay" target="_blank" rel="noopener noreferrer">

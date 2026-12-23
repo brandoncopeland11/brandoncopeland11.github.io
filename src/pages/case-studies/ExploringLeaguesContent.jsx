@@ -148,15 +148,6 @@ export function ExploringLeaguesContent() {
           ))}
         </div>
         <div className="case-study-copy case-study-dribbble-links">
-          <p>
-            <a
-              href="https://xd.adobe.com/view/e6b3bd03-3d71-416d-9b39-6b49d3a46858-b3e0/screen/9694608a-1485-421c-abbe-eb9ccf5a3b11?fullscreen"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <strong>View prototype</strong>
-            </a>
-          </p>
           <p>Visit Fusion to learn more about Fusion Play!</p>
           <p>
             <a href="https://www.fusionfamily.com/fusionplay" target="_blank" rel="noopener noreferrer">

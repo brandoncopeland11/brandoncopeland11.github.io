@@ -1,4 +1,4 @@
-import { AddToListPrototype } from "../../components/prototypes/AddToListPrototype.jsx";
+import { InlinePrototype } from "../../components/prototypes/InlinePrototype.jsx";
 import { DecisionCarousel } from "../../components/case-study/DecisionCarousel.jsx";
 import { LazyVideo } from "../../components/case-study/LazyVideo.jsx";
 import { NextProject } from "../../components/case-study/NextProject.jsx";
@@ -504,10 +504,7 @@ export function AddToListContent() {
               </li>
             </ul>
           </div>
-          <figure className="case-study-visual case-study-visual--prototype">
-            <AddToListPrototype />
-            <figcaption>Try it yourself!</figcaption>
-          </figure>
+          <InlinePrototype />
         </section>
         <figure className="case-study-visual case-study-visual--wide">
           <ZoomableImage

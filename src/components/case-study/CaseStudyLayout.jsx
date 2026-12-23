@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useScrollReveal } from "../../hooks/useScrollReveal.js";
 import { SiteFooter } from "../layout/SiteFooter.jsx";
+import { PrototypeBar } from "../prototypes/PrototypeBar.jsx";
 import { CaseStudyHeader } from "./CaseStudyHeader.jsx";
 import { LightboxProvider } from "./Lightbox.jsx";
 
@@ -165,6 +166,7 @@ export function CaseStudyLayout({ children }) {
       )}
       <main>{children}</main>
       <SiteFooter simple />
+      <PrototypeBar />
     </LightboxProvider>
   );
 }
