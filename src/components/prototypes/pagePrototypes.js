@@ -36,7 +36,7 @@ const PAGE_PROTOTYPES = {
     cta: "Open prototype",
     color: "#0b63d1",
   },
-  "add-to-list-ux": {
+  "add-to-list": {
     showInBar: true,
     Component: AddToListPrototype,
     preview: "/case-studies/project-two/prototype/preview.webp",
@@ -59,7 +59,7 @@ const PAGE_PROTOTYPES = {
     cta: "Open prototype",
     color: "#0b63d1",
   },
-  "efficient-score-submission": {
+  "live-scoring": {
     showInBar: true,
     Component: StaffTabletPrototype,
     preview: STAFF_TABLET_PREVIEW,
@@ -107,12 +107,11 @@ const PAGE_PROTOTYPES = {
     title: "Try Fusion Play yourself",
     description: "Switch between the admin CMS, staff app, and player app.",
     cta: "Open prototypes",
-    shortCta: "Open",
     color: "#0b63d1",
   },
 };
 
 export const getPagePrototype = () => {
-  const slug = window.location.pathname.match(/\/case-studies\/([^/]+)/)?.[1];
+  const slug = window.location.pathname.match(/\/work\/([^/]+)/)?.[1];
   return PAGE_PROTOTYPES[slug] ?? null;
 };

@@ -60,87 +60,66 @@ body:has(.prototype-bar) .site-footer {
   transition: transform 0.35s var(--ease);
 }
 
-/* Hovering lifts and tilts the screen, matching the multi-screen fan. */
-.prototype-bar__preview--phone:hover img {
+/* Hovering anywhere on the bar lifts and tilts the screen, matching the multi-screen fan. */
+.prototype-bar:hover .prototype-bar__preview--phone img {
   transform: translateY(-0.5rem) rotate(6deg);
 }
 
-.prototype-bar__preview--tablet:hover img {
+.prototype-bar:hover .prototype-bar__preview--tablet img {
   transform: translateY(-0.5rem) rotate(-5deg);
 }
 
-/* A landscape tablet is wider and sits on the bottom edge. */
+/* A landscape tablet is wider and runs off the bottom edge too. */
 .prototype-bar__preview--tablet {
-  --prototype-preview-width: 7.5rem;
+  --prototype-preview-width: 8.25rem;
   height: auto;
-  margin-bottom: -0.25rem;
+  margin-bottom: -1rem;
 }
 
 .prototype-bar__preview--tablet img {
   border-radius: 0.5rem;
 }
 
-/* Several prototypes: desktop, tablet, then phone, overlapping and standing on the bottom edge. Sized in em to shrink as a group. */
+/* Several prototypes: desktop, tablet, then phone, overlapping. Sized in em to shrink as a group. */
 .prototype-bar__preview--family {
-  width: 13em;
+  width: 14.25em;
 }
 
-/* The extra bezel sits below the screen edge, so lifting and tilting never shows a gap. */
+/* Each screen runs off the bottom edge, far enough that lifting on hover never shows a gap. */
 .prototype-bar__preview .prototype-bar__device {
   position: absolute;
-  bottom: -1.25em;
-  padding-bottom: 1.25em;
-  border-bottom: 0;
-  border-bottom-left-radius: 0;
-  border-bottom-right-radius: 0;
+  bottom: -0.75em;
   box-shadow: 0 0.25rem 0.75rem rgb(0 0 0 / 0.35);
 }
 
 .prototype-bar__preview .prototype-bar__device--desktop {
   left: 0;
-  width: 9em;
-  border-top-left-radius: 0.375rem;
-  border-top-right-radius: 0.375rem;
+  width: 10em;
+  border-radius: 0.375rem;
 }
 
 .prototype-bar__preview .prototype-bar__device--tablet {
-  left: 6.75em;
-  width: 4.5em;
-  border-top-left-radius: 0.375rem;
-  border-top-right-radius: 0.375rem;
+  left: 7.5em;
+  width: 5.25em;
+  border-radius: 0.375rem;
 }
 
 .prototype-bar__preview .prototype-bar__device--phone {
-  left: 10.5em;
-  width: 2.25em;
-  border-top-left-radius: 0.5rem;
-  border-top-right-radius: 0.5rem;
+  left: 11.75em;
+  width: 2.5em;
+  border-radius: 0.5rem;
 }
 
-.prototype-bar__preview--family:hover .prototype-bar__device--desktop {
+.prototype-bar:hover .prototype-bar__preview--family .prototype-bar__device--desktop {
   transform: translate(-0.25em, -0.25em) rotate(-5deg);
 }
 
-.prototype-bar__preview--family:hover .prototype-bar__device--tablet {
+.prototype-bar:hover .prototype-bar__preview--family .prototype-bar__device--tablet {
   transform: translateY(-0.625em);
 }
 
-.prototype-bar__preview--family:hover .prototype-bar__device--phone {
+.prototype-bar:hover .prototype-bar__preview--family .prototype-bar__device--phone {
   transform: translate(0.25em, -0.5em) rotate(7deg);
-}
-
-/* A single tablet gets the same hidden bezel. Small screens keep it floating, where there is no hover. */
-@media (min-width: 641px) {
-  .prototype-bar__preview--tablet {
-    margin-bottom: -1.25rem;
-  }
-
-  .prototype-bar__preview--tablet img {
-    padding-bottom: 1.25rem;
-    border-bottom: 0;
-    border-bottom-left-radius: 0;
-    border-bottom-right-radius: 0;
-  }
 }
 
 .prototype-bar__copy {
@@ -197,6 +176,126 @@ body:has(.prototype-bar) .site-footer {
 
 .prototype-bar__cta-short {
   display: none;
+}
+
+/* Compact button in the case study header, sat beside the company pill with the screens poking out. */
+.case-study-company:has(+ .prototype-hero-cta) {
+  margin-right: 0.75rem;
+  vertical-align: top;
+}
+
+.prototype-hero-cta {
+  --prototype-bar-color: #0b63d1;
+  --screens-width: 2.75rem;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  height: 3.125rem;
+  margin-top: 2rem;
+  padding: 0 1.125rem 0 calc(var(--screens-width) + 2rem);
+  border: 0;
+  border-radius: 999px;
+  background: var(--prototype-bar-color);
+  color: #fff;
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  white-space: nowrap;
+  vertical-align: top;
+  cursor: pointer;
+}
+
+.prototype-hero-cta:focus-visible {
+  outline: 0.1875rem solid #fff;
+  outline-offset: 0.1875rem;
+}
+
+.prototype-hero-cta .material-symbols-outlined {
+  font-size: 1.125rem;
+}
+
+.prototype-hero-cta--tablet {
+  --screens-width: 6.5rem;
+}
+
+.prototype-hero-cta--family {
+  --screens-width: 9.4rem;
+}
+
+/* Clipped to the button's curved bottom edge, so the screens sit inside it and only rise out of the top. */
+.prototype-hero-cta__screens {
+  position: absolute;
+  left: 1.25rem;
+  bottom: 0;
+  width: var(--screens-width);
+  height: calc(100% + 1.5rem);
+  clip-path: inset(-3rem -1.5rem 0 -1.25rem round 0 0 0 1.5625rem);
+}
+
+.prototype-hero-cta__screen {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  max-width: none;
+  padding: 0.125rem;
+  border: 2px solid #fff;
+  border-radius: 0.5rem;
+  background: #0b1218;
+  box-shadow: 0 0.25rem 0.75rem rgb(0 0 0 / 0.35);
+  transform-origin: 50% 100%;
+  transition: transform 0.35s var(--ease);
+}
+
+.prototype-hero-cta--tablet .prototype-hero-cta__screen {
+  top: 0.375rem;
+}
+
+.prototype-hero-cta:hover .prototype-hero-cta__screen {
+  transform: translateY(-0.375rem) rotate(6deg);
+}
+
+.prototype-hero-cta--tablet:hover .prototype-hero-cta__screen {
+  transform: translateY(-0.375rem) rotate(-5deg);
+}
+
+/* Three screens: the same row and fan as the bar, sized in em. */
+.prototype-hero-cta--family .prototype-hero-cta__screens {
+  font-size: 0.8rem;
+  width: 11.75em;
+}
+
+.prototype-hero-cta--family .prototype-hero-cta__screen {
+  top: auto;
+  bottom: -0.75em;
+  border-radius: 0.375rem;
+}
+
+.prototype-hero-cta--family .prototype-hero-cta__screen--desktop {
+  width: 10em;
+}
+
+.prototype-hero-cta--family .prototype-hero-cta__screen--tablet {
+  left: 5.75em;
+  width: 5.25em;
+}
+
+.prototype-hero-cta--family .prototype-hero-cta__screen--phone {
+  left: 9.25em;
+  width: 2.5em;
+}
+
+.prototype-hero-cta--family:hover .prototype-hero-cta__screen--desktop {
+  transform: translate(-0.25em, -0.25em) rotate(-5deg);
+}
+
+.prototype-hero-cta--family:hover .prototype-hero-cta__screen--tablet {
+  transform: translateY(-0.625em);
+}
+
+.prototype-hero-cta--family:hover .prototype-hero-cta__screen--phone {
+  transform: translate(0.25em, -0.5em) rotate(7deg);
 }
 
 /* The expanded bar: one surface in the bar colour, with its header rising from where the bar sits. */
@@ -425,7 +524,7 @@ body:has(.prototype-bar) .site-footer {
   }
 
   .prototype-bar {
-    --prototype-preview-width: 3rem;
+    --prototype-preview-width: 3.25rem;
   }
 
   .prototype-bar__inner {
@@ -439,16 +538,16 @@ body:has(.prototype-bar) .site-footer {
 
   /* Bigger screens with more overlap, so they read well without crowding the title. */
   .prototype-bar__preview--family {
-    width: 10.25em;
-    font-size: 0.7rem;
+    width: 11.75em;
+    font-size: 0.65rem;
   }
 
   .prototype-bar__preview .prototype-bar__device--tablet {
-    left: 5em;
+    left: 5.75em;
   }
 
   .prototype-bar__preview .prototype-bar__device--phone {
-    left: 8em;
+    left: 9.25em;
   }
 
   .prototype-bar__cta-long {
@@ -480,9 +579,8 @@ body:has(.prototype-bar) .site-footer {
   }
 
   .prototype-bar__preview--tablet {
-    --prototype-preview-width: 4rem;
-    margin-bottom: 0.5rem;
-    align-self: center;
+    --prototype-preview-width: 5rem;
+    margin-bottom: -0.75rem;
   }
 
   .prototype-bar__title {
@@ -501,11 +599,46 @@ body:has(.prototype-bar) .site-footer {
   }
 }
 
+@media (max-width: 479px) {
+  .prototype-hero-cta--family {
+    --screens-width: 7.65rem;
+  }
+
+  .prototype-hero-cta--family .prototype-hero-cta__screens {
+    font-size: 0.65rem;
+  }
+}
+
+/* The narrowest phones: smaller screens and no icon, so the button fits. */
+@media (max-width: 359px) {
+  .prototype-bar__title {
+    font-size: 0.8125rem;
+  }
+
+  .prototype-hero-cta {
+    padding-right: 1rem;
+    font-size: 0.875rem;
+  }
+
+  .prototype-hero-cta .material-symbols-outlined {
+    display: none;
+  }
+
+  .prototype-hero-cta--family {
+    --screens-width: 6.45rem;
+  }
+
+  .prototype-hero-cta--family .prototype-hero-cta__screens {
+    font-size: 0.55rem;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .prototype-bar,
   .prototype-bar.is-visible,
   .prototype-bar__cta,
   .prototype-bar__preview img,
+  .prototype-hero-cta__screen,
   .prototype-overlay__tab,
   .prototype-overlay,
   .prototype-overlay[data-ending-style],

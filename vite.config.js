@@ -29,15 +29,12 @@ const cssBeforeJs = () => ({
 
 const pages = {
   main: resolve(__dirname, "index.html"),
-  "collection-ads": resolve(__dirname, "case-studies/collection-ads/index.html"),
-  "add-to-list-ux": resolve(__dirname, "case-studies/add-to-list-ux/index.html"),
-  "flyer-swiping": resolve(__dirname, "case-studies/flyer-swiping/index.html"),
-  "efficient-score-submission": resolve(
-    __dirname,
-    "case-studies/efficient-score-submission/index.html"
-  ),
-  "exploring-leagues": resolve(__dirname, "case-studies/exploring-leagues/index.html"),
-  "fusion-play": resolve(__dirname, "case-studies/fusion-play/index.html"),
+  "collection-ads": resolve(__dirname, "work/collection-ads/index.html"),
+  "add-to-list": resolve(__dirname, "work/add-to-list/index.html"),
+  "flyer-swiping": resolve(__dirname, "work/flyer-swiping/index.html"),
+  "live-scoring": resolve(__dirname, "work/live-scoring/index.html"),
+  "exploring-leagues": resolve(__dirname, "work/exploring-leagues/index.html"),
+  "fusion-play": resolve(__dirname, "work/fusion-play/index.html"),
 };
 
 export default defineConfig({

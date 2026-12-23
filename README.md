@@ -32,7 +32,8 @@ Every push to `main` builds the site and deploys `dist/` to GitHub Pages through
 | Path | Purpose |
 |------|---------|
 | `index.html` | Home page: hero, work, about (experience, skills, tools), and contact |
-| `case-studies/<slug>/index.html` | Case study pages: `collection-ads`, `add-to-list-ux`, `flyer-swiping`, `efficient-score-submission`, `exploring-leagues`, `fusion-play` |
+| `work/<slug>/index.html` | Case study pages: `collection-ads`, `add-to-list`, `flyer-swiping`, `live-scoring`, `exploring-leagues`, `fusion-play` |
+| `public/case-studies/<old-slug>/index.html` | Redirects from the old case study addresses |
 | `case-studies/project-*/` | Images and video for each case study |
 | `src/main.js` | Home page behaviour: work cards, experience cards, nav, theme |
 | `src/story.js`, `src/storyMusic.js` | "Get to know me" story overlay and its background music |
@@ -45,7 +46,7 @@ Every push to `main` builds the site and deploys `dist/` to GitHub Pages through
 
 ## Adding a case study
 
-1. Create `case-studies/<slug>/index.html`, using an existing case study as a template.
+1. Create `work/<slug>/index.html`, using an existing case study as a template.
 2. Add the page to `pages` in `vite.config.js` so it's included in the build.
 3. Add an entry to `src/data/projects.js` to show it on the home page.
 

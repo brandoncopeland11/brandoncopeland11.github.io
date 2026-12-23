@@ -1126,6 +1126,7 @@ html.is-hero-intro-pending.is-hero-intro-revealed :is(.hero-title, .hero-actions
   .site-nav__list,
   .site-nav__indicator,
   .case-study-subnav,
+  .case-study-page .site-header,
   .nav-toggle {
     transition: none;
   }
@@ -2904,7 +2905,18 @@ a.work-card:is(:focus-visible, :active) {
   background: transparent;
   border-bottom-color: transparent;
   transition: background 0.25s var(--ease), border-color 0.25s var(--ease),
-    backdrop-filter 0.25s var(--ease);
+    backdrop-filter 0.25s var(--ease), transform 0.32s var(--ease);
+}
+
+/* Hidden while reading down the page. Keyboard focus inside it keeps it in view. */
+.case-study-page.is-case-study-header-hidden .site-header:not(:has(:focus-visible)) {
+  transform: translateY(-100%);
+}
+
+/* The section links take the header's place. */
+.case-study-page.is-case-study-header-hidden.is-case-study-subnav-visible:not(:has(.site-header :focus-visible))
+  .case-study-subnav {
+  transform: translateY(calc(-1 * var(--header-height)));
 }
 
 .case-study-page.is-scrolled .site-header,
@@ -2943,10 +2955,9 @@ a.work-card:is(:focus-visible, :active) {
   display: none;
 }
 
-.case-study-content h2[id],
-.case-study-visual[id] {
-  /* html already pads for the sticky header; this extra offset clears the subnav. */
-  scroll-margin-top: 3.75rem;
+/* Section jumps only need to clear the section links, since the header is hidden by then. */
+html:has(.case-study-page) {
+  scroll-padding-top: 3.75rem;
 }
 
 .is-case-study-subnav-visible .case-study-subnav {
@@ -3062,8 +3073,24 @@ a.work-card:is(:focus-visible, :active) {
   }
 }
 
+/* The next case study's short name, with a quiet "Next" before it. */
+.case-study-nav__eyebrow {
+  opacity: 0.65;
+}
+
 .case-study-nav__short {
   display: none;
+}
+
+/* Small screens only have room for "Next". */
+@media (max-width: 767px) {
+  .case-study-nav__name {
+    display: none;
+  }
+
+  .case-study-nav__eyebrow {
+    opacity: 1;
+  }
 }
 
 @media (max-width: 479px) {

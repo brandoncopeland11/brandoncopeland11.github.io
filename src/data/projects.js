@@ -21,6 +21,7 @@ const innosoftLogo = "/assets/logos/innosoft.png";
  * openInNewTab: work card opens in a new tab.
  * includeInNextProject: false omits the item from case study "next project" links.
  * description, readTime: optional; shown only in the list view.
+ * shortTitle: name used by the "next" link in the case study header.
  */
 export const projects = [
   {
@@ -33,7 +34,8 @@ export const projects = [
     outcome: "Search ARPU rose 71% and Browse CTR rose 32%.",
     readTime: "7 min read",
     logo: flippLogo,
-    href: "/case-studies/collection-ads/",
+    href: "/work/collection-ads/",
+    shortTitle: "Collection Ads",
     headerImage: "/case-studies/project-one/thumbnail-default.png",
     featured: true,
     image: collectionAdsThumbnail,
@@ -51,7 +53,8 @@ export const projects = [
     outcome: "57% of monthly users added items to their list. 38% ever opened it.",
     readTime: "6 min read",
     logo: flippLogo,
-    href: "/case-studies/add-to-list-ux/",
+    href: "/work/add-to-list/",
+    shortTitle: "Add to List",
     headerImage: "/case-studies/project-two/images/Intro1.png",
     image: addToListThumbnail,
     imageHover: addToListHover,
@@ -68,7 +71,8 @@ export const projects = [
     outcome: "A 0-to-1 product launched to more than 30,000 users.",
     readTime: "6 min read",
     logo: innosoftLogo,
-    href: "/case-studies/fusion-play/",
+    href: "/work/fusion-play/",
+    shortTitle: "Fusion Play",
     headerImage: "/case-studies/project-five/thumbnail-default.webp",
     headerColor: "#2b2730",
     image: fusionPlayThumbnail,
@@ -86,7 +90,8 @@ export const projects = [
     outcome: "Cross-browse adoption rose 9% and ad clicks rose 44% per user.",
     readTime: "3 min read",
     logo: flippLogo,
-    href: "/case-studies/flyer-swiping/",
+    href: "/work/flyer-swiping/",
+    shortTitle: "Flyer Swiping",
     headerImage: "/case-studies/project-four/thumbnail-default.webp",
     image: flyerSwipingThumbnail,
     imageAlt: "Flipp flyer swiping case study cover image.",
@@ -103,7 +108,8 @@ export const projects = [
     outcome: "Students can find and join preferred teams and activities more easily.",
     readTime: "3 min read",
     logo: innosoftLogo,
-    href: "/case-studies/exploring-leagues/",
+    href: "/work/exploring-leagues/",
+    shortTitle: "Exploring Leagues",
     headerImage: "/case-studies/project-six/thumbnail-default.png",
     headerColor: "#0b1218",
     image: exploringLeaguesThumbnail,
@@ -119,7 +125,8 @@ export const projects = [
       "Student staff struggled to track scores and trust submissions during live games. I designed a tablet flow that cuts extra steps and helps them feel confident in what they enter.",
     outcome: "In-game score submission is faster, and staff trust what they submit.",
     logo: innosoftLogo,
-    href: "/case-studies/efficient-score-submission/",
+    href: "/work/live-scoring/",
+    shortTitle: "Live Scoring",
     headerImage: "/case-studies/project-three/thumbnail-default.webp",
     headerColor: "#2b2233",
     readTime: "4 min read",

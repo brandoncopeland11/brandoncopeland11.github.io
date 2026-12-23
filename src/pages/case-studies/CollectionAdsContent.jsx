@@ -4,8 +4,9 @@ import { ExplorationsCarousel } from "../../components/case-study/ExplorationsCa
 import { NextProject } from "../../components/case-study/NextProject.jsx";
 import { ZoomableImage } from "../../components/case-study/ZoomableImage.jsx";
 import { projects } from "../../data/projects.js";
+import { HeroPrototypeButton } from "../../components/prototypes/HeroPrototypeButton.jsx";
 
-const project = projects.find((item) => item.href === "/case-studies/collection-ads/");
+const project = projects.find((item) => item.href === "/work/collection-ads/");
 
 export function CollectionAdsContent() {
   return (
@@ -26,6 +27,7 @@ export function CollectionAdsContent() {
             />{" "}
             <strong>Flipp</strong>
           </div>
+          <HeroPrototypeButton />
         </div>
       </header>
       <div className="case-study-content container">

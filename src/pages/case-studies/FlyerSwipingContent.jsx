@@ -4,8 +4,9 @@ import { LazyVideo } from "../../components/case-study/LazyVideo.jsx";
 import { NextProject } from "../../components/case-study/NextProject.jsx";
 import { ZoomableImage } from "../../components/case-study/ZoomableImage.jsx";
 import { projects } from "../../data/projects.js";
+import { HeroPrototypeButton } from "../../components/prototypes/HeroPrototypeButton.jsx";
 
-const project = projects.find((item) => item.href === "/case-studies/flyer-swiping/");
+const project = projects.find((item) => item.href === "/work/flyer-swiping/");
 
 export function FlyerSwipingContent() {
   return (
@@ -26,6 +27,7 @@ export function FlyerSwipingContent() {
             />{" "}
             <strong>Flipp</strong>
           </div>
+          <HeroPrototypeButton />
         </div>
       </header>
       <div className="case-study-content container">

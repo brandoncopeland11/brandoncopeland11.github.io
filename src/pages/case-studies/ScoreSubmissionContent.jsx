@@ -2,8 +2,9 @@ import { DecisionCarousel } from "../../components/case-study/DecisionCarousel.j
 import { NextProject } from "../../components/case-study/NextProject.jsx";
 import { ZoomableImage } from "../../components/case-study/ZoomableImage.jsx";
 import { projects } from "../../data/projects.js";
+import { HeroPrototypeButton } from "../../components/prototypes/HeroPrototypeButton.jsx";
 
-const project = projects.find((item) => item.href === "/case-studies/efficient-score-submission/");
+const project = projects.find((item) => item.href === "/work/live-scoring/");
 const heroImage = "/case-studies/project-three/thumbnail-default.webp";
 
 function ImagePlaceholder({ caption, className = "case-study-visual case-study-visual--wide" }) {
@@ -88,6 +89,7 @@ export function ScoreSubmissionContent() {
             />{" "}
             <strong>Fusion</strong>
           </div>
+          <HeroPrototypeButton />
         </div>
       </header>
       <div className="case-study-content container">

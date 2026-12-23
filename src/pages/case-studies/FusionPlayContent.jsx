@@ -2,8 +2,9 @@ import { CaseStudySlide } from "../../components/case-study/CaseStudySlide.jsx";
 import { DecisionCarousel } from "../../components/case-study/DecisionCarousel.jsx";
 import { NextProject } from "../../components/case-study/NextProject.jsx";
 import { projects } from "../../data/projects.js";
+import { HeroPrototypeButton } from "../../components/prototypes/HeroPrototypeButton.jsx";
 
-const project = projects.find((item) => item.href === "/case-studies/fusion-play/");
+const project = projects.find((item) => item.href === "/work/fusion-play/");
 const slides = [
   {
     id: "slide-cover",
@@ -152,6 +153,7 @@ export function FusionPlayContent() {
             />{" "}
             <strong>Fusion</strong>
           </div>
+          <HeroPrototypeButton />
         </div>
       </header>
       <div className="case-study-content container">

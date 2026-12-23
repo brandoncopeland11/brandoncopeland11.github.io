@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Dialog } from "@base-ui/react/dialog";
 import { Tabs } from "@base-ui/react/tabs";
 import { getPagePrototype } from "./pagePrototypes.js";
+import { prototypeDialog } from "./prototypeDialog.js";
 import "../../styles/prototype-bar.css";
 
 /** True once the Overview section has been scrolled past the middle of the screen. */
@@ -146,13 +147,13 @@ function OverlayContent({ prototype }) {
 }
 
 function Bar({ prototype }) {
-  const { title, description, cta, shortCta, color } = prototype;
+  const { title, description, cta, color } = prototype;
   const [isOpen, setIsOpen] = useState(false);
   const isVisible = usePastOverview();
   const style = color ? { "--prototype-bar-color": color } : undefined;
 
   return (
-    <Dialog.Root open={isOpen} onOpenChange={setIsOpen}>
+    <Dialog.Root handle={prototypeDialog} open={isOpen} onOpenChange={setIsOpen}>
       <aside
         className={`prototype-bar${isVisible ? " is-visible" : ""}`}
         aria-label="Interactive prototype"
@@ -166,14 +167,9 @@ function Bar({ prototype }) {
             <p className="prototype-bar__description">{description}</p>
           </div>
           <Dialog.Trigger className="prototype-bar__cta">
-            {shortCta ? (
-              <>
-                <span className="prototype-bar__cta-long">{cta}</span>
-                <span className="prototype-bar__cta-short">{shortCta}</span>
-              </>
-            ) : (
-              cta
-            )}
+            {/* Small screens only have room for one word. */}
+            <span className="prototype-bar__cta-long">{cta}</span>
+            <span className="prototype-bar__cta-short">Open</span>
             <span className="material-symbols-outlined" aria-hidden="true">
               open_in_full
             </span>
