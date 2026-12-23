@@ -437,8 +437,18 @@ body:has(.prototype-bar) .site-footer {
     display: none;
   }
 
+  /* Bigger screens with more overlap, so they read well without crowding the title. */
   .prototype-bar__preview--family {
-    font-size: 0.45rem;
+    width: 10.25em;
+    font-size: 0.7rem;
+  }
+
+  .prototype-bar__preview .prototype-bar__device--tablet {
+    left: 5em;
+  }
+
+  .prototype-bar__preview .prototype-bar__device--phone {
+    left: 8em;
   }
 
   .prototype-bar__cta-long {
@@ -482,6 +492,12 @@ body:has(.prototype-bar) .site-footer {
   .prototype-bar__cta {
     padding-inline: 1rem;
     font-size: 0.875rem;
+  }
+}
+
+@media (max-width: 360px) {
+  .prototype-bar__preview--family {
+    font-size: 0.55rem;
   }
 }
 
